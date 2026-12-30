@@ -12,7 +12,8 @@ Choisis un dessin, sélectionne une couleur numérotée et touche les cases port
 - **Coloriage au doigt ou à la souris** : un appui colorie une case, un glissé déplace l'image ; garde le doigt appuyé un instant puis glisse pour colorier plusieurs cases d'un coup (un rond de la couleur choisie entoure alors le doigt).
 - **Zoom** : pincement à deux doigts, molette, boutons ＋ / － / ⤢ ; un appui sur un dessin trop petit zoome directement dessus.
 - Les cases de la couleur choisie sont **bien visibles** : bord de la vraie couleur, centre pâle qui pulse doucement, même dézoomé ; les autres cases s'estompent. Une couleur ne peut colorier que les cases de son propre numéro.
-- **Palette** avec anneau de progression, coche ✓ et passage automatique à la couleur suivante.
+- **Palette** avec anneau de progression, nombre de cases restantes sous chaque couleur, coche ✓ et passage automatique à la couleur la plus proche d'être finie. Les couleurs presque finies passent devant et les terminées vont à la fin (rangement seulement à l'ouverture et quand une couleur est finie, jamais pendant qu'on colorie). Petite fête (confettis et bravo) à chaque couleur terminée.
+- **Dernières cases** : sous 10 cases restantes, celles de la couleur choisie clignotent sur le dessin (contour mauve et rose) ; celles hors de l'écran sont signalées par une flèche au bord. Le bandeau « Plus que 3 cases ! » amène à la plus proche quand on le touche.
 - **Bonus** : 🔍 loupe pour trouver une case, 🪣 seau pour remplir une zone, 💣 bombe pour colorier autour. Chaque dessin terminé rapporte un seau et une bombe.
 - **Profils** : « Qui joue ? » au démarrage, un avatar et un prénom par enfant ; chacun a sa progression, ses bonus et son album.
 - **Fin de dessin** : confettis, ralenti du coloriage, puis **le dessin prend vie** selon son thème (le T-rex piétine et rugit, le camion vrombit, le requin nage dans les bulles, les pierres scintillent…) ; téléchargement de l'image en PNG.
