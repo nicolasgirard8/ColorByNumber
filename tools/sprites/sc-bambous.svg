@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-bambous" data-name="La forêt de bambous" data-cat="animaux" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#e0f8c8" stroke="none"/>
+  <rect x="0" y="0" width="300" height="70" fill="#f0fcd8" stroke="none"/>
+  <!-- bambous du fond -->
+  <g fill="#a8d878" stroke-width="3">
+    <rect x="20" y="-4" width="16" height="240"/><rect x="88" y="-4" width="14" height="240"/><rect x="200" y="-4" width="14" height="240"/><rect x="264" y="-4" width="16" height="240"/>
+  </g>
+  <path d="M20 50 L36 50 M20 110 L36 110 M20 170 L36 170 M88 70 L102 70 M88 140 L102 140 M200 40 L214 40 M200 110 L214 110 M200 180 L214 180 M264 80 L280 80 M264 150 L280 150" fill="none" stroke-width="3"/>
+  <!-- bambous devant -->
+  <g fill="#5cb84a"><rect x="44" y="-4" width="22" height="250"/><rect x="234" y="-4" width="22" height="250"/></g>
+  <path d="M44 60 L66 60 M44 130 L66 130 M44 200 L66 200 M234 40 L256 40 M234 110 L256 110 M234 180 L256 180" fill="none" stroke-width="4"/>
+  <path d="M62 4 L66 4 L66 246 L60 246 Z M252 4 L256 4 L256 246 L250 246 Z" fill="#3a9a3a" stroke="none"/>
+  <!-- feuilles -->
+  <path d="M66 60 C90 48 110 52 120 60 C104 66 84 66 66 60 Z M66 130 C86 116 106 118 116 124 C100 132 82 134 66 130 Z M44 96 C22 86 4 90 -4 98 C12 104 30 104 44 96 Z" fill="#4aa83a"/>
+  <path d="M234 40 C210 28 190 32 180 40 C196 46 216 46 234 40 Z M234 140 C214 126 194 128 184 134 C200 142 218 144 234 140 Z M256 80 C278 70 296 74 304 82 C288 88 270 88 256 80 Z" fill="#4aa83a"/>
+  <!-- sol -->
+  <path d="M-4 236 C60 222 120 226 170 236 C220 226 260 224 304 230 L304 304 L-4 304 Z" fill="#8ad05a"/>
+  <path d="M-4 276 C80 266 160 270 304 268 L304 304 L-4 304 Z" fill="#6cb84a" stroke="none"/>
+  <!-- pierres -->
+  <path d="M220 280 C218 262 240 256 254 266 C270 262 282 274 276 290 L222 292 Z" fill="#b8b4c8"/>
+  <!-- fleurs de cerisier -->
+  <g fill="#ffb8d0" stroke-width="3"><circle cx="140" cy="30" r="7"/><circle cx="170" cy="20" r="6"/><circle cx="120" cy="80" r="6"/><circle cx="180" cy="70" r="7"/></g>
+  <g fill="#ff7aa8" stroke="none"><circle cx="140" cy="30" r="2.5"/><circle cx="170" cy="20" r="2.5"/><circle cx="120" cy="80" r="2.5"/><circle cx="180" cy="70" r="2.5"/></g>
+</g>
+<sprite src="parts/buisson" x="-10" y="226" width="80" height="40" line="1"/>
+<sprite src="hq-panda" x="72" y="96" width="156" height="176" line="1"/>
+</svg>

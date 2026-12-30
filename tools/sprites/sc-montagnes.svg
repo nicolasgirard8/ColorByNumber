@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-montagnes" data-name="Le train des montagnes" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b8e8ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#98dcff" stroke="none"/>
+  <path d="M-10 170 L60 60 L100 110 L150 40 L220 130 L250 90 L310 170 Z" fill="#9a8ac8"/>
+  <path d="M150 40 L220 130 L180 130 C176 100 164 70 150 40 Z M60 60 L100 110 L80 110 Z M250 90 L310 170 L276 170 Z" fill="#7a6aa8" stroke="none"/>
+  <path d="M-10 170 L60 60 L100 110 L150 40 L220 130 L250 90 L310 170" fill="none"/>
+  <path d="M150 40 L128 72 L140 68 L150 78 L160 68 L172 74 Z" fill="#ffffff"/>
+  <path d="M60 60 L44 86 L56 82 L64 90 L76 80 Z" fill="#ffffff"/>
+  <path d="M250 90 L238 108 L248 106 L256 112 L264 106 Z" fill="#ffffff"/>
+  <path d="M-4 170 C50 150 110 156 160 170 C210 154 260 150 304 160 L304 304 L-4 304 Z" fill="#7cc44a"/>
+  <path d="M-4 250 C60 236 140 242 304 240 L304 304 L-4 304 Z" fill="#5aa83a"/>
+  <!-- pont -->
+  <rect x="-4" y="226" width="308" height="14" fill="#a8683a"/>
+  <path d="M10 240 L10 304 M70 240 L70 304 M130 240 L130 304 M190 240 L190 304 M250 240 L250 304" fill="none" stroke="#8a5a3c" stroke-width="10"/>
+  <path d="M10 240 L70 290 M70 240 L10 290 M130 240 L190 290 M190 240 L130 290 M250 240 L304 286" fill="none" stroke="#8a5a3c" stroke-width="6"/>
+  <path d="M-4 226 L304 226 M-4 240 L304 240" fill="none" stroke-width="3"/>
+  <!-- rivière -->
+  <path d="M-4 280 C60 270 120 290 180 280 C230 272 270 286 304 278 L304 304 L-4 304 Z" fill="#5ab8f0"/>
+  <path d="M30 290 L50 290 M150 292 L170 292 M240 288 L260 288" fill="none" stroke="#c8f0ff" stroke-width="4"/>
+</g>
+<sprite src="parts/sapin" x="0" y="140" width="40" height="66" line="1"/>
+<sprite src="parts/sapin" x="30" y="150" width="32" height="54" line="1"/>
+<sprite src="parts/sapin" x="262" y="136" width="40" height="66" line="1"/>
+<sprite src="parts/nuage" x="200" y="16" width="70" height="40" line="1"/>
+<sprite src="parts/nuage" x="40" y="16" width="56" height="32" line="1"/>
+<sprite src="hq-train" x="34" y="96" width="232" height="162" line="1"/>
+</svg>

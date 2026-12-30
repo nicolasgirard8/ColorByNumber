@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-tir" data-name="Le grand tir au hockey" data-cat="hockey" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#3a4a8a" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#2a3a7a" stroke="none"/>
+  <!-- tableau -->
+  <rect x="100" y="10" width="100" height="46" fill="#2a2a34"/>
+  <rect x="110" y="18" width="34" height="24" fill="#ff5050" stroke-width="3"/><rect x="156" y="18" width="34" height="24" fill="#5ad0f0" stroke-width="3"/>
+  <path d="M150 56 L150 70" fill="none" stroke-width="4"/>
+  <!-- foule -->
+  <path d="M-4 70 L304 70 L304 130 L-4 130 Z" fill="#5a5aa0"/>
+  <g stroke="none">
+    <circle cx="12" cy="86" r="7" fill="#ffd0a8"/><circle cx="40" cy="86" r="7" fill="#8a5a3c"/><circle cx="68" cy="86" r="7" fill="#ffd0a8"/><circle cx="96" cy="86" r="7" fill="#f0c090"/><circle cx="124" cy="86" r="7" fill="#ffd0a8"/><circle cx="152" cy="86" r="7" fill="#8a5a3c"/><circle cx="180" cy="86" r="7" fill="#ffd0a8"/><circle cx="208" cy="86" r="7" fill="#f0c090"/><circle cx="236" cy="86" r="7" fill="#ffd0a8"/><circle cx="264" cy="86" r="7" fill="#8a5a3c"/><circle cx="292" cy="86" r="7" fill="#ffd0a8"/>
+    <circle cx="26" cy="112" r="7" fill="#f0c090"/><circle cx="54" cy="112" r="7" fill="#ffd0a8"/><circle cx="82" cy="112" r="7" fill="#8a5a3c"/><circle cx="110" cy="112" r="7" fill="#ffd0a8"/><circle cx="138" cy="112" r="7" fill="#f0c090"/><circle cx="166" cy="112" r="7" fill="#ffd0a8"/><circle cx="194" cy="112" r="7" fill="#8a5a3c"/><circle cx="222" cy="112" r="7" fill="#ffd0a8"/><circle cx="250" cy="112" r="7" fill="#f0c090"/><circle cx="278" cy="112" r="7" fill="#ffd0a8"/>
+  </g>
+  <path d="M-4 70 L304 70" fill="none"/>
+  <!-- bandes -->
+  <rect x="-4" y="130" width="308" height="34" fill="#ffffff"/>
+  <rect x="-4" y="156" width="308" height="8" fill="#ffd23a"/>
+  <path d="M60 130 L60 164 M150 130 L150 164 M240 130 L240 164" fill="none" stroke-width="3"/>
+  <rect x="76" y="136" width="54" height="16" fill="#e8343a" stroke-width="3"/><rect x="170" y="136" width="54" height="16" fill="#4a8af0" stroke-width="3"/>
+  <!-- glace -->
+  <rect x="-4" y="164" width="308" height="140" fill="#e4f4ff"/>
+  <path d="M-4 230 L304 230" fill="none" stroke="#e8343a" stroke-width="6"/>
+  <path d="M60 164 L60 304" fill="none" stroke="#4a8af0" stroke-width="6"/>
+  <circle cx="240" cy="270" r="20" fill="none" stroke="#e8343a" stroke-width="4"/>
+  <path d="M20 190 L50 184 M180 288 L220 282 M250 190 L280 186" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- filet -->
+  <path d="M-4 236 L-4 176 L30 176 L36 236" fill="#f0f4fa" stroke="#e8343a" stroke-width="7"/>
+  <path d="M6 180 L6 232 M18 180 L18 232 M-4 196 L34 196 M-4 214 L34 214" fill="none" stroke-width="2.5"/>
+</g>
+<sprite src="parts/joueur-hockey" x="70" y="104" width="180" height="190" line="1"/>
+</svg>

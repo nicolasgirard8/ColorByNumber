@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-foret-dinos" data-name="La forêt des stégosaures" data-cat="dinos" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#ffe8b0" stroke="none"/>
+  <rect x="0" y="0" width="300" height="60" fill="#ffd090" stroke="none"/>
+  <circle cx="150" cy="70" r="30" fill="#fff6d0"/>
+  <!-- arbres préhistoriques -->
+  <path d="M30 240 L36 100 L50 100 L56 240 Z" fill="#9a6a42"/>
+  <path d="M36 120 L50 124 M36 150 L50 154 M36 180 L50 184 M36 210 L50 214" fill="none" stroke-width="3"/>
+  <path d="M43 100 C20 80 0 84 -6 96 C10 92 24 96 43 100 Z M43 100 C30 70 10 64 2 70 C20 76 32 86 43 100 Z M43 100 C56 70 76 64 86 70 C70 76 56 86 43 100 Z M43 100 C66 80 86 84 92 96 C76 92 62 96 43 100 Z" fill="#4aa83a"/>
+  <path d="M244 240 L250 110 L264 110 L270 240 Z" fill="#9a6a42"/>
+  <path d="M250 130 L264 134 M250 160 L264 164 M250 190 L264 194 M250 220 L264 224" fill="none" stroke-width="3"/>
+  <path d="M257 110 C234 90 214 94 208 106 C224 102 238 106 257 110 Z M257 110 C244 80 224 74 216 80 C234 86 246 96 257 110 Z M257 110 C270 80 290 74 300 80 C284 86 270 96 257 110 Z M257 110 C280 90 300 94 306 106 C290 102 276 106 257 110 Z" fill="#4aa83a"/>
+  <!-- volcan au loin -->
+  <path d="M90 170 L130 110 L170 110 L210 170 Z" fill="#b8907a"/>
+  <path d="M130 110 C140 116 160 116 170 110 C164 100 136 100 130 110 Z" fill="#ff7a3a"/>
+  <!-- sol -->
+  <path d="M-4 170 C60 156 120 162 170 172 C220 160 260 158 304 166 L304 304 L-4 304 Z" fill="#9ad060"/>
+  <path d="M-4 250 C80 240 160 244 304 242 L304 304 L-4 304 Z" fill="#7ab84a"/>
+  <!-- œufs et champignons -->
+  <ellipse cx="250" cy="270" rx="14" ry="18" fill="#e8f0ff"/><circle cx="246" cy="264" r="4" fill="#8ab0f0" stroke="none"/>
+  <ellipse cx="274" cy="276" rx="12" ry="15" fill="#ffe8f0"/><circle cx="276" cy="272" r="4" fill="#ff9ac0" stroke="none"/>
+  <path d="M20 280 L20 268 M34 284 L34 272" fill="none" stroke="#f4ecd8" stroke-width="7"/>
+  <path d="M10 270 C10 256 30 256 30 270 Z M26 274 C26 262 42 262 42 274 Z" fill="#ff5a5a"/>
+  <circle cx="16" cy="264" r="2.5" fill="#ffffff" stroke="none"/><circle cx="34" cy="268" r="2" fill="#ffffff" stroke="none"/>
+</g>
+<sprite src="parts/buisson" x="-10" y="150" width="90" height="45" line="1"/>
+<sprite src="parts/buisson" x="210" y="150" width="96" height="48" line="1"/>
+<sprite src="hq-stego" x="40" y="120" width="220" height="165" line="1"/>
+<sprite src="hq-ptero" x="196" y="16" width="90" height="68" line="1"/>
+</svg>

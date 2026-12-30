@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-circuit" data-name="La grande course" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#a8e0ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="36" fill="#88d4ff" stroke="none"/>
+  <!-- tribunes -->
+  <path d="M0 60 L300 60 L300 140 L0 140 Z" fill="#5a6aa8"/>
+  <path d="M0 80 L300 80 M0 100 L300 100 M0 120 L300 120" fill="none" stroke-width="3"/>
+  <g stroke="none">
+    <circle cx="20" cy="72" r="6" fill="#ff6f8e"/><circle cx="56" cy="72" r="6" fill="#ffe14d"/><circle cx="92" cy="72" r="6" fill="#ffffff"/><circle cx="128" cy="72" r="6" fill="#5cbf4a"/><circle cx="164" cy="72" r="6" fill="#ff6f8e"/><circle cx="200" cy="72" r="6" fill="#ffe14d"/><circle cx="236" cy="72" r="6" fill="#ffffff"/><circle cx="272" cy="72" r="6" fill="#5cbf4a"/>
+    <circle cx="38" cy="92" r="6" fill="#ffffff"/><circle cx="74" cy="92" r="6" fill="#5cbf4a"/><circle cx="110" cy="92" r="6" fill="#ff6f8e"/><circle cx="146" cy="92" r="6" fill="#ffe14d"/><circle cx="182" cy="92" r="6" fill="#ffffff"/><circle cx="218" cy="92" r="6" fill="#5cbf4a"/><circle cx="254" cy="92" r="6" fill="#ff6f8e"/><circle cx="290" cy="92" r="6" fill="#ffe14d"/>
+    <circle cx="20" cy="112" r="6" fill="#ffe14d"/><circle cx="56" cy="112" r="6" fill="#ff6f8e"/><circle cx="92" cy="112" r="6" fill="#5cbf4a"/><circle cx="128" cy="112" r="6" fill="#ffffff"/><circle cx="164" cy="112" r="6" fill="#ffe14d"/><circle cx="200" cy="112" r="6" fill="#ff6f8e"/><circle cx="236" cy="112" r="6" fill="#5cbf4a"/><circle cx="272" cy="112" r="6" fill="#ffffff"/>
+  </g>
+  <path d="M0 60 L300 60" fill="none"/>
+  <path d="M0 52 L300 52 L300 60 L0 60 Z" fill="#e8343a"/>
+  <!-- fanions -->
+  <path d="M0 30 C60 44 120 44 180 30 C220 40 260 42 300 34" fill="none" stroke-width="3"/>
+  <path d="M20 35 L30 52 L40 38 Z M70 41 L80 58 L90 42 Z M120 41 L130 58 L140 40 Z M190 32 L200 50 L210 34 Z M240 38 L250 56 L260 39 Z" fill="#ffe14d" stroke-width="3"/>
+  <path d="M45 39 L55 56 L65 41 Z M95 42 L105 59 L115 42 Z M215 35 L225 53 L235 37 Z M265 39 L275 56 L285 37 Z" fill="#4a8af0" stroke-width="3"/>
+  <!-- herbe et piste -->
+  <rect x="-4" y="140" width="308" height="40" fill="#6cc04a"/>
+  <rect x="-4" y="180" width="308" height="124" fill="#5a5a6a"/>
+  <path d="M-4 180 L304 180 L304 190 L-4 190 Z" fill="#ffffff"/>
+  <path d="M0 180 L20 180 L20 190 L0 190 Z M40 180 L60 180 L60 190 L40 190 Z M80 180 L100 180 L100 190 L80 190 Z M120 180 L140 180 L140 190 L120 190 Z M160 180 L180 180 L180 190 L160 190 Z M200 180 L220 180 L220 190 L200 190 Z M240 180 L260 180 L260 190 L240 190 Z M280 180 L300 180 L300 190 L280 190 Z" fill="#e8343a" stroke="none"/>
+  <path d="M10 290 L50 290 M100 290 L140 290 M190 290 L230 290" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- damier -->
+  <rect x="254" y="190" width="30" height="114" fill="#ffffff"/>
+  <path d="M254 190 L269 190 L269 205 L254 205 Z M269 205 L284 205 L284 220 L269 220 Z M254 220 L269 220 L269 235 L254 235 Z M269 235 L284 235 L284 250 L269 250 Z M254 250 L269 250 L269 265 L254 265 Z M269 265 L284 265 L284 280 L269 280 Z M254 280 L269 280 L269 295 L254 295 Z" fill="#1b1b22" stroke="none"/>
+  <rect x="254" y="190" width="30" height="114" fill="none"/>
+</g>
+<sprite src="parts/arbre" x="10" y="100" width="48" height="60" line="1"/>
+<sprite src="parts/buisson" x="200" y="128" width="80" height="40" line="1"/>
+<sprite src="hq-course" x="16" y="160" width="230" height="144" line="1"/>
+</svg>

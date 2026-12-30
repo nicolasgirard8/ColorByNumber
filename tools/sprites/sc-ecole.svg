@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-ecole" data-name="En route pour l'école" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b0e4ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#90d8ff" stroke="none"/>
+  <!-- école -->
+  <rect x="60" y="80" width="180" height="120" fill="#ffb07a"/>
+  <rect x="214" y="82" width="24" height="116" fill="#e8946a" stroke="none"/>
+  <rect x="60" y="80" width="180" height="120" fill="none"/>
+  <path d="M50 84 L150 34 L250 84 Z" fill="#c84a3a"/>
+  <circle cx="150" cy="62" r="13" fill="#ffffff"/>
+  <path d="M150 54 L150 62 L156 66" fill="none" stroke-width="3"/>
+  <g fill="#8fd0f8" stroke-width="3"><rect x="74" y="96" width="28" height="26"/><rect x="198" y="96" width="28" height="26"/><rect x="74" y="140" width="28" height="26"/><rect x="198" y="140" width="28" height="26"/></g>
+  <path d="M88 96 L88 122 M74 109 L102 109 M212 96 L212 122 M198 109 L226 109 M88 140 L88 166 M74 153 L102 153 M212 140 L212 166 M198 153 L226 153" fill="none" stroke-width="3"/>
+  <path d="M126 200 L126 140 C126 124 174 124 174 140 L174 200 Z" fill="#4a8af0"/>
+  <path d="M150 128 L150 200" fill="none" stroke-width="3"/>
+  <path d="M240 80 L240 40 M240 42 L262 48 L240 56" fill="#e8343a" stroke-width="3"/>
+  <!-- herbe et rue -->
+  <rect x="-4" y="196" width="308" height="20" fill="#7cc44a"/>
+  <rect x="-4" y="216" width="308" height="88" fill="#6a6a7a"/>
+  <path d="M10 286 L50 286 M100 286 L140 286 M190 286 L230 286 M270 286 L304 286" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <!-- panneau -->
+  <path d="M30 216 L30 150" fill="none" stroke-width="5"/>
+  <path d="M30 120 L52 142 L30 164 L8 142 Z" fill="#ffd23a"/>
+  <circle cx="26" cy="134" r="4" fill="#1b1b22" stroke="none"/><circle cx="36" cy="136" r="3.5" fill="#1b1b22" stroke="none"/>
+  <path d="M26 138 L24 152 M36 140 L38 152" fill="none" stroke-width="3"/>
+</g>
+<sprite src="parts/arbre" x="246" y="110" width="64" height="80" line="1"/>
+<sprite src="parts/nuage" x="10" y="20" width="70" height="40" line="1"/>
+<sprite src="parts/nuage" x="220" y="10" width="60" height="34" line="1"/>
+<sprite src="hq-autobus" x="30" y="150" width="240" height="138" line="1"/>
+</svg>

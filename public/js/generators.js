@@ -56,7 +56,7 @@ const Gen = (() => {
     const keys = Object.keys(a.colors);
     const cells = [];
     for (const row of a.rows) for (const ch of row) cells.push(ch === '.' ? -1 : keys.indexOf(ch));
-    capColors(cells, keys.map((k) => a.colors[k]), 28);
+    capColors(cells, keys.map((k) => a.colors[k]), 30);
     return build({ id: a.id, name: a.name, cat: a.cat }, w, h, keys.map((k) => a.colors[k]), cells);
   }
 

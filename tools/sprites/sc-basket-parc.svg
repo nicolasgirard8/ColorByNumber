@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-basket-parc" data-name="Basket au parc" data-cat="sports" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b8e8ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#98dcff" stroke="none"/>
+  <circle cx="44" cy="40" r="20" fill="#ffe14d"/>
+  <path d="M0 140 C40 120 80 126 120 136 C170 120 230 118 300 132 L300 170 L0 170 Z" fill="#8ad05a"/>
+  <!-- grillage -->
+  <rect x="0" y="120" width="300" height="56" fill="#c8e8c0" stroke="none"/>
+  <path d="M0 124 L300 124 M0 176 L300 176" fill="none" stroke-width="4"/>
+  <path d="M0 136 L40 176 M30 124 L82 176 M80 124 L132 176 M130 124 L182 176 M180 124 L232 176 M230 124 L282 176 M280 124 L300 144 M40 124 L0 164 M90 124 L38 176 M140 124 L88 176 M190 124 L138 176 M240 124 L188 176 M290 124 L238 176 M300 164 L288 176" fill="none" stroke="#8a9aa8" stroke-width="2.5"/>
+  <path d="M6 124 L6 176 M150 124 L150 176 M294 124 L294 176" fill="none" stroke-width="5"/>
+  <!-- terrain -->
+  <rect x="-4" y="176" width="308" height="128" fill="#e8884a"/>
+  <path d="M-4 230 L304 230 L304 304 L-4 304 Z" fill="#d8743a" stroke="none"/>
+  <path d="M-4 176 L304 176" fill="none"/>
+  <path d="M60 304 C60 250 240 250 240 304" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <path d="M150 176 L150 200" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- panier -->
+  <path d="M252 290 L252 70" fill="none" stroke="#4a5a7a" stroke-width="9"/>
+  <path d="M252 290 L252 70" fill="none" stroke-width="2"/>
+  <rect x="200" y="40" width="80" height="56" fill="#ffffff"/>
+  <rect x="222" y="58" width="36" height="26" fill="none" stroke="#e8343a" stroke-width="4"/>
+  <path d="M220 92 L260 92" fill="none" stroke="#ff7a2e" stroke-width="6"/>
+  <path d="M222 94 L228 120 L252 120 L258 94 M230 94 L236 120 M250 94 L244 120 M224 106 L256 106" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <!-- banc -->
+  <rect x="6" y="196" width="60" height="10" fill="#a8683a"/>
+  <path d="M14 206 L14 222 M58 206 L58 222" fill="none" stroke-width="5"/>
+</g>
+<sprite src="parts/arbre" x="20" y="60" width="72" height="90" line="1"/>
+<sprite src="parts/arbre" x="120" y="70" width="60" height="75" line="1"/>
+<sprite src="parts/nuage" x="140" y="10" width="64" height="36" line="1"/>
+<sprite src="hq-basket" x="60" y="114" width="150" height="168" line="1"/>
+</svg>

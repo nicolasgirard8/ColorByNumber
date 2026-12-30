@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-recif" data-name="Le récif de corail" data-cat="ocean" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#3aa8e0" stroke="none"/>
+  <rect x="0" y="0" width="300" height="70" fill="#6cc8f0" stroke="none"/>
+  <rect x="0" y="180" width="300" height="120" fill="#2a8ac8" stroke="none"/>
+  <path d="M20 0 L60 120 L80 0 Z M140 0 L180 110 L200 0 Z M240 0 L270 90 L290 0 Z" fill="#8ad8f8" stroke="none"/>
+  <path d="M0 250 C50 236 100 246 150 252 C200 240 250 236 300 248 L300 300 L0 300 Z" fill="#ffd89a"/>
+  <path d="M0 276 C60 266 120 274 170 280 C220 270 270 268 300 274 L300 300 L0 300 Z" fill="#f0c070" stroke="none"/>
+  <!-- coraux -->
+  <path d="M20 256 L22 210 C12 200 14 186 22 188 C26 196 28 204 30 206 L34 176 C36 168 46 170 44 180 L40 214 C46 206 52 196 58 198 C64 202 52 220 44 228 L44 256 Z" fill="#ff6f8e"/>
+  <path d="M240 258 C236 236 236 222 240 206 C236 196 246 202 244 212 C246 200 256 192 262 200 C268 210 258 222 256 236 C262 228 272 226 274 234 C276 244 264 252 258 258 Z" fill="#c07af0"/>
+  <path d="M70 258 C66 246 74 236 84 240 C88 228 102 228 104 240 C114 238 118 252 110 258 Z" fill="#ffb347"/>
+  <circle cx="84" cy="248" r="3" fill="#ff8a3d" stroke="none"/><circle cx="96" cy="244" r="3" fill="#ff8a3d" stroke="none"/>
+  <path d="M196 258 C190 236 196 214 206 212 C212 230 210 244 214 258 Z" fill="#4fd08a"/>
+  <path d="M214 258 C216 240 226 228 234 230 C232 244 226 252 226 258 Z" fill="#4fd08a"/>
+  <!-- étoile et coquillage -->
+  <path d="M150 262 L155 272 L166 272 L158 279 L162 290 L150 283 L138 290 L142 279 L134 272 L145 272 Z" fill="#ff8a3d"/>
+  <path d="M120 286 C114 272 132 266 138 280 L130 290 Z" fill="#ffc0d0"/>
+  <!-- bulles -->
+  <g fill="#d8f4ff"><circle cx="40" cy="60" r="6"/><circle cx="52" cy="40" r="4"/><circle cx="270" cy="150" r="6"/><circle cx="262" cy="128" r="4"/><circle cx="176" cy="40" r="5"/></g>
+</g>
+<sprite src="parts/poisson" x="14" y="116" width="64" height="40" line="1"/>
+<sprite src="parts/poisson" x="206" y="40" width="64" height="40" flip="1" line="1" recolor="#ffb347:#ffe14d,#ff8a3d:#f0b020"/>
+<sprite src="parts/poisson" x="112" y="206" width="54" height="34" flip="1" line="1" recolor="#ffb347:#8fd0f8,#ff8a3d:#5aa8e0"/>
+<sprite src="hq-requin" x="50" y="70" width="200" height="130" line="1"/>
+</svg>

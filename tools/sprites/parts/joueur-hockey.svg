@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" data-noshade="1">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <!-- bâton -->
+  <path d="M262 200 L296 326" fill="none" stroke-width="14"/><path d="M262 200 L296 326" fill="none" stroke="#c8884a" stroke-width="7"/>
+  <path d="M288 318 L292 344 L350 352 C358 352 358 338 350 336 Z" fill="#c8884a"/>
+  <path d="M298 336 L344 344" fill="none" stroke="#1b1b22" stroke-width="6"/>
+  <ellipse cx="310" cy="366" rx="18" ry="8" fill="#2a2a34"/>
+  <!-- jambes et patins -->
+  <path d="M128 286 L124 330 L154 330 L158 286 Z" fill="#e8343a"/>
+  <path d="M182 286 L186 330 L216 330 L212 286 Z" fill="#e8343a"/>
+  <path d="M124 304 L156 304 M184 304 L214 304" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <path d="M104 352 C102 338 112 328 126 328 L156 328 L156 352 Z" fill="#2a2a34"/>
+  <path d="M236 352 C238 338 228 328 214 328 L184 328 L184 352 Z" fill="#2a2a34"/>
+  <path d="M100 362 L160 362 M180 362 L240 362" fill="none" stroke="#c8d0e0" stroke-width="6"/>
+  <path d="M110 352 L110 362 M150 352 L150 362 M190 352 L190 362 M230 352 L230 362" fill="none" stroke-width="3"/>
+  <!-- culotte -->
+  <path d="M114 252 L226 252 L230 296 L176 300 L170 284 L164 300 L110 296 Z" fill="#1e3a8a"/>
+  <path d="M112 280 L166 282 M174 282 L228 280" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- chandail -->
+  <path d="M106 196 C94 226 98 250 106 264 L234 264 C242 250 246 226 234 196 C212 180 128 180 106 196 Z" fill="#e8343a"/>
+  <path d="M222 192 C238 224 238 252 230 264 L234 264 C242 250 246 226 234 196 Z" fill="#b8202a" stroke="none"/>
+  <path d="M100 234 L240 234 L240 248 L100 248 Z" fill="#ffffff" stroke="none"/>
+  <path d="M106 196 C94 226 98 250 106 264 L234 264 C242 250 246 226 234 196 C212 180 128 180 106 196 Z" fill="none"/>
+  <path d="M100 234 L240 234 M100 248 L240 248" fill="none" stroke-width="3"/>
+  <path d="M146 190 L170 206 L194 190" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <!-- bras et gants -->
+  <path d="M108 206 C88 222 86 246 100 262" fill="none" stroke-width="24"/><path d="M108 206 C88 222 86 246 100 262" fill="none" stroke="#e8343a" stroke-width="16"/>
+  <path d="M232 204 C252 196 262 196 270 192" fill="none" stroke-width="24"/><path d="M232 204 C252 196 262 196 270 192" fill="none" stroke="#e8343a" stroke-width="16"/>
+  <rect x="88" y="258" width="28" height="26" rx="8" fill="#1e3a8a"/>
+  <rect x="244" y="176" width="30" height="28" rx="8" fill="#1e3a8a"/>
+  <!-- tête et casque -->
+  <path d="M170 50 C228 50 250 86 248 124 C246 166 216 192 170 192 C124 192 94 166 92 124 C90 86 112 50 170 50 Z" fill="#f6c9a0"/>
+  <path d="M88 126 C80 70 116 30 170 30 C224 30 260 70 252 126 L236 126 C232 100 220 90 200 90 L140 90 C120 90 108 100 104 126 Z" fill="#1e3a8a"/>
+  <path d="M100 100 C110 64 140 46 170 44" fill="none" stroke="#5a7ae8" stroke-width="8"/>
+  <path d="M90 110 L104 110 L106 150 L92 150 Z M250 110 L236 110 L234 150 L248 150 Z" fill="#1e3a8a"/>
+  <path d="M122 132 C122 110 152 110 152 132 C152 154 122 154 122 132 Z" fill="#ffffff"/>
+  <path d="M188 132 C188 110 218 110 218 132 C218 154 188 154 188 132 Z" fill="#ffffff"/>
+  <ellipse cx="139" cy="135" rx="9" ry="12" fill="#2a1a10" stroke="none"/><ellipse cx="205" cy="135" rx="9" ry="12" fill="#2a1a10" stroke="none"/>
+  <circle cx="135" cy="128" r="4" fill="#ffffff" stroke="none"/><circle cx="201" cy="128" r="4" fill="#ffffff" stroke="none"/>
+  <path d="M146 160 C152 180 188 180 194 160 Z" fill="#a8234e" stroke-width="3.5"/>
+  <path d="M156 170 C162 166 178 166 184 170 C178 176 162 176 156 170 Z" fill="#ff6f8e" stroke="none"/>
+  <ellipse cx="118" cy="160" rx="10" ry="6" fill="#ff9fb2" stroke="none"/><ellipse cx="222" cy="160" rx="10" ry="6" fill="#ff9fb2" stroke="none"/>
+</g>
+</svg>

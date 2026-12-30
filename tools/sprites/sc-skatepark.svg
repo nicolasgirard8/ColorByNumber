@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-skatepark" data-name="Le parc de planche" data-cat="sports" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#ffd8a8" stroke="none"/>
+  <rect x="0" y="0" width="300" height="50" fill="#ffc0b0" stroke="none"/>
+  <rect x="0" y="50" width="300" height="50" fill="#ffcca8" stroke="none"/>
+  <!-- ville au loin -->
+  <path d="M0 150 L0 110 L30 110 L30 90 L60 90 L60 120 L90 120 L90 80 L120 80 L120 130 L180 130 L180 96 L210 96 L210 116 L250 116 L250 86 L280 86 L280 120 L300 120 L300 150 Z" fill="#c8a8d8"/>
+  <!-- rampe -->
+  <path d="M-4 250 L-4 150 L24 150 C24 210 50 236 110 236 L110 250 Z" fill="#8ab0e8"/>
+  <path d="M-4 150 L24 150 C24 160 26 170 28 178 L-4 178 Z" fill="#6a90d0" stroke="none"/>
+  <path d="M-4 250 L-4 150 L24 150 C24 210 50 236 110 236 L110 250 Z" fill="none"/>
+  <path d="M-4 150 L30 150" fill="none" stroke="#c8ccd8" stroke-width="6"/>
+  <path d="M304 250 L304 140 L276 140 C276 206 250 236 190 236 L190 250 Z" fill="#8ab0e8"/>
+  <path d="M304 140 L276 140 C276 154 274 166 270 176 L304 176 Z" fill="#6a90d0" stroke="none"/>
+  <path d="M304 250 L304 140 L276 140 C276 206 250 236 190 236 L190 250 Z" fill="none"/>
+  <path d="M270 140 L304 140" fill="none" stroke="#c8ccd8" stroke-width="6"/>
+  <!-- sol -->
+  <rect x="-4" y="236" width="308" height="68" fill="#b8b4c8"/>
+  <path d="M-4 272 L304 272" fill="none" stroke-width="3"/>
+  <path d="M60 236 L40 272 M150 236 L150 272 M240 236 L260 272" fill="none" stroke-width="3"/>
+  <!-- graffitis -->
+  <path d="M40 200 C40 188 56 186 60 196 C64 186 80 188 78 200 C76 210 58 216 58 216 C58 216 40 210 40 200 Z" fill="#ff6f8e" stroke-width="3"/>
+  <path d="M234 196 L242 184 L250 196 L262 190 L256 202 L264 212 L250 210 L242 222 L238 208 L226 206 Z" fill="#ffe14d" stroke-width="3"/>
+  <!-- cône et bouteille -->
+  <path d="M100 290 L110 256 L120 290 Z" fill="#ff7a2e"/><path d="M104 276 L116 276" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <rect x="200" y="262" width="12" height="26" rx="4" fill="#5ad0f0"/><rect x="202" y="256" width="8" height="8" fill="#e8343a"/>
+</g>
+<sprite src="parts/nuage" x="30" y="16" width="70" height="40" line="1" recolor="#d6e8ff:#ffe0e8"/>
+<sprite src="parts/nuage" x="200" y="34" width="64" height="36" line="1" recolor="#d6e8ff:#ffe0e8"/>
+<sprite src="hq-skate" x="70" y="84" width="160" height="169" line="1" rotate="-8"/>
+</svg>

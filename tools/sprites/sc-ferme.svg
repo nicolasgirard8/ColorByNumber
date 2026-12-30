@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-ferme" data-name="La ferme" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b0e4ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="44" fill="#8ed6ff" stroke="none"/>
+  <circle cx="262" cy="36" r="22" fill="#ffe14d"/>
+  <path d="M0 150 C50 124 100 130 150 146 C200 126 250 124 300 140 L300 300 L0 300 Z" fill="#9ad860"/>
+  <path d="M0 196 C70 180 140 186 300 190 L300 300 L0 300 Z" fill="#7cc44a"/>
+  <!-- grange -->
+  <path d="M150 182 L150 96 L190 64 L230 96 L230 182 Z" fill="#e0403a"/>
+  <path d="M210 82 L230 96 L230 182 L212 182 Z" fill="#b8302c" stroke="none"/>
+  <path d="M150 182 L150 96 L190 64 L230 96 L230 182 Z" fill="none"/>
+  <path d="M142 100 L190 60 L238 100" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <path d="M142 100 L190 60 L238 100" fill="none" stroke-width="3"/>
+  <rect x="168" y="128" width="44" height="54" fill="#ffffff"/>
+  <path d="M168 128 L212 182 M212 128 L168 182" fill="none" stroke-width="3"/>
+  <rect x="180" y="92" width="20" height="18" fill="#ffe680"/>
+  <!-- silo -->
+  <rect x="234" y="86" width="34" height="96" fill="#c8ccd8"/>
+  <path d="M234 86 C234 62 268 62 268 86 Z" fill="#8a98b0"/>
+  <path d="M234 110 L268 110 M234 134 L268 134 M234 158 L268 158" fill="none" stroke-width="3"/>
+  <!-- clôture -->
+  <path d="M0 200 L140 200 M0 220 L140 220" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <path d="M0 196 L140 196 M0 204 L140 204 M0 216 L140 216 M0 224 L140 224" fill="none" stroke-width="2.5"/>
+  <g fill="#ffffff"><rect x="10" y="186" width="10" height="46"/><rect x="50" y="186" width="10" height="46"/><rect x="90" y="186" width="10" height="46"/><rect x="130" y="186" width="10" height="46"/></g>
+  <!-- foin -->
+  <path d="M232 190 C232 174 290 174 290 190 L290 214 L232 214 Z" fill="#ffd060"/>
+  <path d="M240 186 L250 196 M262 182 L270 194 M278 188 L284 198" fill="none" stroke-width="3"/>
+  <!-- poule -->
+  <path d="M262 276 C246 276 238 262 244 250 C236 244 238 232 246 232 C252 236 252 242 254 246 C262 238 282 240 284 254 C292 254 294 266 286 270 C282 276 272 278 262 276 Z" fill="#ffffff"/>
+  <path d="M270 236 C266 226 276 222 278 230 C282 224 290 228 286 236 Z" fill="#ff4a3a"/>
+  <circle cx="276" cy="246" r="6" fill="#ffffff"/>
+  <path d="M286 250 L296 254 L286 258 Z" fill="#ffb02e"/>
+  <circle cx="278" cy="246" r="2.5" fill="#1b1b22" stroke="none"/>
+  <path d="M256 276 L254 290 M266 276 L268 290" fill="none" stroke="#ff9a2e" stroke-width="4"/>
+  <path d="M252 260 C258 268 268 268 272 262" fill="none" stroke-width="3"/>
+</g>
+<sprite src="parts/nuage" x="40" y="24" width="80" height="45" line="1"/>
+<sprite src="parts/arbre" x="94" y="104" width="64" height="80" line="1"/>
+<sprite src="parts/fleur" x="12" y="250" width="24" height="34" line="1"/>
+<sprite src="parts/fleur" x="214" y="256" width="22" height="31" line="1" recolor="#ff6f8e:#ffe14d,#ffe14d:#ff8a3d"/>
+<sprite src="hq-tracteur" x="26" y="166" width="184" height="138" line="1"/>
+</svg>

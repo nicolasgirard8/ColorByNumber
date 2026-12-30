@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-chantier" data-name="Le grand chantier" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#9fdcff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#7ccaf8" stroke="none"/>
+  <circle cx="40" cy="40" r="22" fill="#ffe14d"/>
+  <!-- grue -->
+  <path d="M220 190 L220 30 L236 30 L236 190 Z" fill="#ffc83a"/>
+  <path d="M220 50 L236 66 M236 66 L220 82 M220 82 L236 98 M236 98 L220 114 M220 114 L236 130 M236 130 L220 146 M220 146 L236 162" fill="none" stroke-width="3"/>
+  <path d="M150 30 L300 30 L300 44 L150 44 Z" fill="#ffc83a"/>
+  <path d="M160 30 L174 44 L188 30 L202 44 L216 30 M240 30 L254 44 L268 30 L282 44" fill="none" stroke-width="3"/>
+  <path d="M226 30 L228 12 L232 30" fill="#ffc83a"/>
+  <rect x="270" y="44" width="24" height="18" fill="#7a8aa0"/>
+  <path d="M170 44 L170 96" fill="none" stroke-width="3"/>
+  <rect x="152" y="96" width="38" height="14" fill="#e8622a"/>
+  <!-- sol -->
+  <path d="M0 180 L300 180 L300 300 L0 300 Z" fill="#d8a868"/>
+  <path d="M0 240 C80 230 160 236 300 232 L300 300 L0 300 Z" fill="#c08a4a"/>
+  <path d="M190 238 C200 196 240 190 270 200 C300 210 306 234 300 240 Z" fill="#e8c080"/>
+  <path d="M220 214 L230 210 M250 222 L262 218 M208 230 L218 228" fill="none" stroke-width="3"/>
+  <!-- cônes -->
+  <path d="M20 286 L32 248 L44 286 Z" fill="#ff7a2e"/><path d="M26 268 L38 268" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <rect x="14" y="284" width="36" height="8" fill="#ff7a2e"/>
+  <path d="M262 288 L274 250 L286 288 Z" fill="#ff7a2e"/><path d="M268 270 L280 270" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <rect x="256" y="286" width="36" height="8" fill="#ff7a2e"/>
+  <!-- barrière -->
+  <rect x="10" y="166" width="120" height="16" fill="#ffffff"/>
+  <path d="M22 166 L34 182 M46 166 L58 182 M70 166 L82 182 M94 166 L106 182" fill="none" stroke="#e8343a" stroke-width="7"/>
+  <rect x="10" y="166" width="120" height="16" fill="none"/>
+  <path d="M20 182 L20 196 M120 182 L120 196" fill="none" stroke-width="5"/>
+</g>
+<sprite src="parts/nuage" x="80" y="56" width="70" height="40" line="1"/>
+<sprite src="hq-pelleteuse" x="0" y="150" width="160" height="120" line="1"/>
+<sprite src="hq-benne" x="140" y="186" width="150" height="98" line="1"/>
+</svg>

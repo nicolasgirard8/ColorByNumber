@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-lune" data-name="Sur la Lune" data-cat="espace" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#1c1c4a" stroke="none"/>
+  <rect x="0" y="120" width="300" height="80" fill="#2a2a64" stroke="none"/>
+  <circle cx="64" cy="64" r="34" fill="#4aa8f0"/>
+  <path d="M44 44 C56 40 62 52 56 60 C48 66 54 78 44 80 C34 72 34 54 44 44 Z M70 36 C82 40 92 52 90 64 C80 62 76 52 70 50 Z M66 82 C76 78 86 84 84 94 C76 98 66 92 66 82 Z" fill="#5cbf4a" stroke-width="3"/>
+  <path d="M30 64 C30 48 38 36 50 32" fill="none" stroke="#bfe8ff" stroke-width="4"/>
+  <circle cx="250" cy="110" r="18" fill="#ff9a5a"/>
+  <path d="M226 106 C240 96 262 100 274 110 L276 116 C262 108 240 104 224 112 Z" fill="#ffd0a0" stroke-width="3"/>
+  <g fill="#fff6c8" stroke="none"><circle cx="140" cy="30" r="3"/><circle cx="200" cy="50" r="2.5"/><circle cx="270" cy="30" r="3"/><circle cx="120" cy="100" r="2.5"/><circle cx="20" cy="150" r="3"/><circle cx="180" cy="140" r="2.5"/></g>
+  <!-- sol lunaire -->
+  <path d="M0 200 C60 180 120 190 170 198 C220 184 260 182 300 192 L300 300 L0 300 Z" fill="#c8c4d8"/>
+  <path d="M0 246 C70 232 130 240 180 250 C230 240 270 240 300 246 L300 300 L0 300 Z" fill="#aaa6c0"/>
+  <ellipse cx="44" cy="226" rx="24" ry="9" fill="#9a96b2"/><path d="M22 226 C30 234 58 234 66 226" fill="none" stroke-width="3"/>
+  <ellipse cx="254" cy="270" rx="30" ry="11" fill="#8a86a2"/>
+  <ellipse cx="120" cy="282" rx="16" ry="6" fill="#8a86a2"/>
+  <!-- drapeau -->
+  <path d="M236 228 L236 150" fill="none" stroke-width="5"/>
+  <path d="M236 152 L280 160 L274 172 L282 186 L236 180 Z" fill="#ff5050"/>
+  <path d="M256 162 L260 170 L268 170 L262 176 L264 184 L256 178 L248 184 L250 176 L244 170 L252 170 Z" fill="#ffe14d" stroke-width="2"/>
+</g>
+<sprite src="hq-astronaute" x="80" y="104" width="144" height="172" line="1"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-riviere" data-name="La rivière du spinosaure" data-cat="dinos" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#c8f0d8" stroke="none"/>
+  <rect x="0" y="0" width="300" height="60" fill="#a8e4f0" stroke="none"/>
+  <!-- cascade -->
+  <path d="M190 0 L300 0 L300 150 L200 150 Z" fill="#8a7a9a"/>
+  <path d="M220 20 L270 20 L276 160 L214 160 Z" fill="#8ad8ff"/>
+  <path d="M232 30 L230 150 M246 30 L246 150 M260 30 L262 150" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <path d="M190 0 L200 150 M300 40 L280 60" fill="none"/>
+  <!-- jungle du fond -->
+  <path d="M-4 150 C0 110 30 96 50 110 C60 80 100 76 110 100 C130 90 160 100 164 120 C180 120 196 136 200 150 Z" fill="#4fae4a"/>
+  <!-- rivière -->
+  <path d="M-4 150 L304 150 L304 240 L-4 240 Z" fill="#4ab0e8"/>
+  <path d="M200 160 C210 156 230 156 260 162 C280 166 300 162 304 160" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <path d="M20 190 C30 184 40 184 50 190 M150 214 C160 208 170 208 180 214 M240 200 C250 194 260 194 270 200" fill="none" stroke="#c8f0ff" stroke-width="4"/>
+  <!-- rive -->
+  <path d="M-4 236 C60 226 120 230 170 240 C220 230 260 228 304 232 L304 304 L-4 304 Z" fill="#d8b070"/>
+  <path d="M-4 276 C80 266 160 270 304 268 L304 304 L-4 304 Z" fill="#c09a5a" stroke="none"/>
+  <!-- poisson qui saute -->
+  <path d="M60 170 C60 160 76 156 86 164 L98 156 L96 176 L86 172 C76 180 60 180 60 170 Z" fill="#ffb347"/>
+  <circle cx="68" cy="167" r="2.5" fill="#1b1b22" stroke="none"/>
+  <!-- rochers -->
+  <path d="M230 290 C226 270 250 262 266 272 C282 268 294 282 288 296 L232 298 Z" fill="#a8a2b8"/>
+  <path d="M10 290 C8 276 26 270 36 278 C46 276 52 286 48 296 L12 296 Z" fill="#a8a2b8"/>
+</g>
+<sprite src="parts/fougere" x="-14" y="100" width="80" height="64" line="1"/>
+<sprite src="parts/palmier" x="120" y="60" width="80" height="96" line="1"/>
+<sprite src="parts/fougere" x="160" y="250" width="70" height="56" line="1"/>
+<sprite src="hq-spino" x="60" y="104" width="170" height="179" line="1"/>
+</svg>

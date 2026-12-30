@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-poste" data-name="Le poste de police" data-cat="police" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b0e0ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#90d4ff" stroke="none"/>
+  <!-- poste -->
+  <rect x="30" y="70" width="240" height="140" fill="#d8dce8"/>
+  <rect x="244" y="72" width="24" height="136" fill="#b8bcd0" stroke="none"/>
+  <rect x="30" y="70" width="240" height="140" fill="none"/>
+  <rect x="20" y="56" width="260" height="18" fill="#2a4aa8"/>
+  <rect x="96" y="30" width="108" height="28" fill="#2a4aa8"/>
+  <pixeltext x="150" y="34" text="POLICE" color="#ffffff"/>
+  <g fill="#8fd0f8" stroke-width="3"><rect x="46" y="90" width="34" height="30"/><rect x="220" y="90" width="34" height="30"/><rect x="46" y="140" width="34" height="30"/><rect x="220" y="140" width="34" height="30"/></g>
+  <path d="M63 90 L63 120 M237 90 L237 120 M63 140 L63 170 M237 140 L237 170" fill="none" stroke-width="3"/>
+  <path d="M120 210 L120 120 L180 120 L180 210 Z" fill="#2a4aa8"/>
+  <path d="M150 120 L150 210" fill="none" stroke-width="3"/>
+  <circle cx="142" cy="170" r="3" fill="#ffd23a" stroke-width="2"/><circle cx="158" cy="170" r="3" fill="#ffd23a" stroke-width="2"/>
+  <path d="M150 84 L160 90 L160 104 L150 112 L140 104 L140 90 Z" fill="#ffd23a"/>
+  <path d="M116 120 L184 120 L184 110 L116 110 Z" fill="#c8ccd8"/>
+  <!-- lumière bleue -->
+  <path d="M150 0 L150 0" fill="none"/>
+  <!-- trottoir et rue -->
+  <rect x="-4" y="206" width="308" height="20" fill="#c8c4d8"/>
+  <rect x="-4" y="226" width="308" height="78" fill="#6a6a7a"/>
+  <path d="M10 286 L50 286 M100 286 L140 286 M190 286 L230 286 M270 286 L304 286" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <!-- drapeau -->
+  <path d="M286 206 L286 90" fill="none" stroke-width="4"/>
+  <path d="M286 92 L270 100 L286 108 Z" fill="#e8343a"/>
+</g>
+<sprite src="parts/buisson" x="-6" y="184" width="50" height="25" line="1"/>
+<sprite src="parts/nuage" x="210" y="8" width="64" height="36" line="1"/>
+<sprite src="hq-police-auto" x="4" y="164" width="180" height="104" line="1"/>
+<sprite src="hq-chien-police" x="190" y="150" width="104" height="117" line="1"/>
+</svg>

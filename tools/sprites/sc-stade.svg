@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-stade" data-name="Le but au stade" data-cat="soccer" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#9adcff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="30" fill="#7ccfff" stroke="none"/>
+  <!-- gradins -->
+  <path d="M0 40 L300 40 L300 130 L0 130 Z" fill="#c84a5a"/>
+  <path d="M0 64 L300 64 M0 88 L300 88 M0 112 L300 112" fill="none" stroke-width="3"/>
+  <g stroke="none">
+    <circle cx="14" cy="54" r="7" fill="#ffd0a8"/><circle cx="44" cy="54" r="7" fill="#8a5a3c"/><circle cx="74" cy="54" r="7" fill="#ffd0a8"/><circle cx="104" cy="54" r="7" fill="#f0c090"/><circle cx="134" cy="54" r="7" fill="#ffd0a8"/><circle cx="164" cy="54" r="7" fill="#8a5a3c"/><circle cx="194" cy="54" r="7" fill="#ffd0a8"/><circle cx="224" cy="54" r="7" fill="#f0c090"/><circle cx="254" cy="54" r="7" fill="#ffd0a8"/><circle cx="284" cy="54" r="7" fill="#8a5a3c"/>
+    <circle cx="28" cy="78" r="7" fill="#f0c090"/><circle cx="58" cy="78" r="7" fill="#ffd0a8"/><circle cx="88" cy="78" r="7" fill="#8a5a3c"/><circle cx="118" cy="78" r="7" fill="#ffd0a8"/><circle cx="148" cy="78" r="7" fill="#f0c090"/><circle cx="178" cy="78" r="7" fill="#ffd0a8"/><circle cx="208" cy="78" r="7" fill="#8a5a3c"/><circle cx="238" cy="78" r="7" fill="#ffd0a8"/><circle cx="268" cy="78" r="7" fill="#f0c090"/>
+    <circle cx="14" cy="102" r="7" fill="#ffd0a8"/><circle cx="44" cy="102" r="7" fill="#f0c090"/><circle cx="74" cy="102" r="7" fill="#ffd0a8"/><circle cx="104" cy="102" r="7" fill="#8a5a3c"/><circle cx="134" cy="102" r="7" fill="#ffd0a8"/><circle cx="164" cy="102" r="7" fill="#f0c090"/><circle cx="194" cy="102" r="7" fill="#ffd0a8"/><circle cx="224" cy="102" r="7" fill="#8a5a3c"/><circle cx="254" cy="102" r="7" fill="#ffd0a8"/><circle cx="284" cy="102" r="7" fill="#f0c090"/>
+  </g>
+  <path d="M0 40 L300 40" fill="none"/>
+  <!-- drapeaux -->
+  <path d="M40 40 L40 8 M40 10 L62 16 L40 24" fill="#ffe14d" stroke-width="3"/>
+  <path d="M260 40 L260 8 M260 10 L282 16 L260 24" fill="#4a8af0" stroke-width="3"/>
+  <!-- terrain -->
+  <rect x="-4" y="130" width="308" height="174" fill="#5cc04a"/>
+  <path d="M-4 170 L304 170 L304 210 L-4 210 Z M-4 250 L304 250 L304 290 L-4 290 Z" fill="#4aa83c" stroke="none"/>
+  <path d="M-4 130 L304 130" fill="none"/>
+  <path d="M-4 236 C60 226 120 226 170 236" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- filet -->
+  <path d="M160 214 L166 140 L294 140 L300 214" fill="#e8f0f8" stroke="#ffffff" stroke-width="8"/>
+  <path d="M182 142 L180 212 M202 142 L202 212 M222 142 L222 212 M242 142 L242 212 M262 142 L264 212 M282 142 L286 212 M164 160 L296 160 M162 178 L298 178 M161 196 L299 196" fill="none" stroke-width="2.5"/>
+  <path d="M160 214 L166 140 L294 140 L300 214" fill="none" stroke-width="3"/>
+</g>
+<sprite src="hq-soccer-fille" x="20" y="110" width="150" height="168" line="1"/>
+</svg>

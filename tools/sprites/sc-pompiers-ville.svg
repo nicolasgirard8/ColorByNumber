@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-pompiers-ville" data-name="Les pompiers en ville" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#a8e0ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#88d0ff" stroke="none"/>
+  <!-- maison en feu -->
+  <rect x="150" y="74" width="110" height="130" fill="#f0a878"/>
+  <rect x="236" y="76" width="22" height="126" fill="#d88a60" stroke="none"/>
+  <rect x="150" y="74" width="110" height="130" fill="none"/>
+  <path d="M140 78 L205 30 L270 78 Z" fill="#b04a3a"/>
+  <rect x="166" y="96" width="30" height="30" fill="#ffd060"/><rect x="214" y="96" width="30" height="30" fill="#ffd060"/>
+  <rect x="166" y="146" width="30" height="30" fill="#8fd0f8"/><rect x="214" y="146" width="30" height="30" fill="#8fd0f8"/>
+  <path d="M181 96 L181 126 M166 111 L196 111 M229 146 L229 176 M214 161 L244 161 M181 146 L181 176 M166 161 L196 161" fill="none" stroke-width="3"/>
+  <path d="M168 98 C162 80 176 70 178 56 C186 66 196 60 192 46 C206 58 206 80 196 98 Z" fill="#ff7a2e"/>
+  <path d="M176 98 C172 88 180 82 182 74 C188 82 192 76 192 70 C198 80 196 92 190 98 Z" fill="#ffd23a" stroke="none"/>
+  <path d="M216 98 C210 84 222 76 224 64 C232 74 240 68 236 56 C248 68 246 86 240 98 Z" fill="#ff7a2e"/>
+  <path d="M224 98 C220 90 228 84 230 78 C234 84 238 80 238 76 C242 84 240 92 236 98 Z" fill="#ffd23a" stroke="none"/>
+  <path d="M190 40 C178 30 186 14 200 18 C206 6 226 10 224 24 C236 28 230 44 218 40 Z" fill="#b8b0c0"/>
+  <!-- immeuble gauche -->
+  <rect x="-4" y="40" width="70" height="164" fill="#c8a8e8"/>
+  <rect x="48" y="42" width="16" height="160" fill="#a888d0" stroke="none"/>
+  <rect x="-4" y="40" width="70" height="164" fill="none"/>
+  <g fill="#fff6c8" stroke-width="3"><rect x="8" y="56" width="16" height="18"/><rect x="36" y="56" width="16" height="18"/><rect x="8" y="90" width="16" height="18"/><rect x="36" y="90" width="16" height="18"/><rect x="8" y="124" width="16" height="18"/><rect x="36" y="124" width="16" height="18"/></g>
+  <!-- rue -->
+  <rect x="0" y="200" width="300" height="20" fill="#d8d4e0"/>
+  <rect x="0" y="218" width="300" height="82" fill="#6a6a7a"/>
+  <path d="M10 270 L50 270 M90 270 L130 270 M170 270 L210 270 M250 270 L290 270" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <!-- borne-fontaine -->
+  <rect x="268" y="176" width="20" height="30" rx="4" fill="#e8343a"/>
+  <path d="M264 176 C264 164 292 164 292 176 Z" fill="#e8343a"/>
+  <rect x="262" y="186" width="32" height="8" rx="3" fill="#c02030"/>
+</g>
+<sprite src="hq-pompiers" x="20" y="150" width="220" height="143" line="1"/>
+</svg>

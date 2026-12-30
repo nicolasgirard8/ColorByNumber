@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-sauvetage" data-name="Sauvetage en montagne" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#a8dcff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#88ccff" stroke="none"/>
+  <path d="M-4 304 L-4 160 L60 90 L110 150 L170 70 L250 170 L304 130 L304 304 Z" fill="#9a8ab0"/>
+  <path d="M170 70 L250 170 L304 130 L304 304 L220 304 C220 240 200 140 170 70 Z" fill="#7a6a94" stroke="none"/>
+  <path d="M-4 160 L60 90 L110 150 L170 70 L250 170 L304 130" fill="none"/>
+  <path d="M170 70 L146 102 L160 98 L170 108 L182 96 L196 102 Z M60 90 L40 112 L54 108 L62 116 L76 108 Z" fill="#ffffff"/>
+  <path d="M-4 230 C60 214 120 220 170 232 C220 220 260 218 304 224 L304 304 L-4 304 Z" fill="#ffffff"/>
+  <path d="M-4 270 C80 260 160 264 304 262 L304 304 L-4 304 Z" fill="#dcecff" stroke="none"/>
+  <!-- refuge -->
+  <rect x="20" y="210" width="60" height="44" fill="#c07a48"/>
+  <path d="M12 214 L50 186 L88 214 Z" fill="#e8343a"/>
+  <path d="M12 214 L50 186 L88 214" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <path d="M12 214 L50 186 L88 214" fill="none" stroke-width="3"/>
+  <rect x="40" y="226" width="20" height="28" fill="#7a4a2a"/>
+  <path d="M20 220 L80 220 M20 232 L40 232 M60 232 L80 232 M20 244 L40 244 M60 244 L80 244" fill="none" stroke-width="2.5"/>
+  <!-- câble et civière -->
+  <path d="M180 156 L180 230" fill="none" stroke-width="3"/>
+  <rect x="160" y="230" width="40" height="12" fill="#ff7a2e"/>
+  <circle cx="230" cy="240" r="10" fill="#ffd0a8"/>
+  <path d="M220 236 C222 226 238 226 240 236 Z" fill="#e8343a"/>
+  <circle cx="227" cy="240" r="2" fill="#1b1b22" stroke="none"/><circle cx="234" cy="240" r="2" fill="#1b1b22" stroke="none"/>
+  <path d="M222 250 L238 250 L240 270 L220 270 Z" fill="#4a8af0"/>
+  <path d="M222 254 L212 244 M238 254 L248 244" fill="none" stroke-width="4"/>
+</g>
+<sprite src="parts/sapin-neige" x="260" y="190" width="40" height="66" line="1"/>
+<sprite src="parts/sapin-neige" x="92" y="200" width="34" height="56" line="1"/>
+<sprite src="parts/nuage" x="16" y="30" width="70" height="40" line="1"/>
+<sprite src="hq-helico" x="70" y="40" width="200" height="140" line="1"/>
+</svg>

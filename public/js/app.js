@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 
 const CATS = [
   { id: 'all', name: 'Tout', icon: '✨' },
+  { id: 'defis', name: 'Défis', icon: '🏅' },
   { id: 'dinos', name: 'Dinosaures', icon: '🦖' },
   { id: 'vehicules', name: 'Véhicules', icon: '🚒' },
   { id: 'police', name: 'Police', icon: '👮' },
@@ -56,6 +57,13 @@ const saveSettings = () => { if (profile) store.set(pk('settings'), settings); }
 // ---------- Bibliothèque d'images ----------
 const library = [];
 const byId = new Map();
+
+// Difficulté : 1 (petit dessin), 2 (moyen) ou 3 (grande scène à beaucoup de couleurs, onglet « Défis »).
+function difficulty(img) {
+  if (img.total >= 15000) return 3;
+  if (img.total >= 7000) return 2;
+  return 1;
+}
 
 function addImage(img) {
   img.total = img.cells.reduce((s, c) => s + (c >= 0 ? 1 : 0), 0);
@@ -167,7 +175,8 @@ function renderTabs() {
   const tabs = $('tabs');
   tabs.innerHTML = '';
   // Seulement les catégories qui ont des dessins (« Mes photos » et « Mes coloriages » toujours).
-  CATS.filter((c) => ['all', 'photos', 'mine'].includes(c.id) || library.some((i) => i.cat === c.id)).forEach((c) => {
+  CATS.filter((c) => ['all', 'photos', 'mine'].includes(c.id)
+    || (c.id === 'defis' ? library.some((i) => difficulty(i) === 3) : library.some((i) => i.cat === c.id))).forEach((c) => {
     const b = document.createElement('button');
     b.className = 'tab' + (c.id === currentTab ? ' on' : '');
     b.textContent = c.icon + ' ' + c.name;
@@ -223,6 +232,7 @@ function renderGrid() {
 
   let items = library;
   if (currentTab === 'mine') items = library.filter((img) => progressSummary(img).started);
+  else if (currentTab === 'defis') items = library.filter((img) => difficulty(img) === 3);
   else if (currentTab !== 'all') items = library.filter((img) => img.cat === currentTab);
 
   if (!items.length && currentTab !== 'photos') {
@@ -253,10 +263,13 @@ function renderGrid() {
       bar.innerHTML = `<i style="width:${Math.round(sum.pct * 100)}%"></i>`;
       card.appendChild(bar);
     }
-    if (img.w * img.h >= 2000) {
+    const level = difficulty(img);
+    if (level > 1) {
+      // Étoiles de difficulté : ★★ moyen, ★★★ grand défi.
       const xl = document.createElement('div');
-      xl.className = 'xl';
-      xl.textContent = 'XXL';
+      xl.className = 'xl' + (level === 3 ? ' hard' : '');
+      xl.textContent = '★'.repeat(level);
+      xl.title = level === 3 ? 'Grand défi' : 'Moyen';
       card.appendChild(xl);
     }
     if (sum.done) {
@@ -688,6 +701,14 @@ const Game = (() => {
     const gap = showNumbers ? Math.max(0.5, s * 0.04) : 0;
     const highlightColor = tool === 'brush' && !finished ? selected : -1;
     const hl = highlightColor >= 0 ? highlightStyle(highlightColor, now) : null;
+    // Teintes pâles des cases pas encore coloriées : calculées une fois par couleur.
+    if (!img.faded) {
+      img.faded = img.palette.map((hex) => {
+        const [r, g, b] = grayFor(hex);
+        return `rgb(${(r + 255 * 1.2) / 2.2 | 0},${(g + 255 * 1.2) / 2.2 | 0},${(b + 255 * 1.2) / 2.2 | 0})`;
+      });
+    }
+    const faded = img.faded;
 
     // Contour léger du dessin.
     ctx.fillStyle = '#f2f0f7';
@@ -719,8 +740,7 @@ const Game = (() => {
           continue;
         }
         // Les autres cases s'estompent pour ne pas distraire.
-        const [r, g, b] = grayFor(img.palette[c]);
-        ctx.fillStyle = `rgb(${(r + 255 * 1.2) / 2.2 | 0},${(g + 255 * 1.2) / 2.2 | 0},${(b + 255 * 1.2) / 2.2 | 0})`;
+        ctx.fillStyle = faded[c];
         ctx.fillRect(px + gap, py + gap, s - gap * 2, s - gap * 2);
       }
     }

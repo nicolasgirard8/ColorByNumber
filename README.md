@@ -5,8 +5,10 @@ Choisis un dessin, sélectionne une couleur numérotée et touche les cases port
 
 ## Fonctionnalités
 
-- **Galerie** par thèmes : dinosaures, véhicules, police, soccer, hockey, sports, animaux, espace, océan, aventure, et un onglet « Mes coloriages » (en cours et terminés).
-- **52 grands dessins originaux** de 80 à 100 cases de côté, tous au même niveau de qualité : style dessin animé, contour noir d'une case, grands yeux brillants, couleurs franches (8 à 18 numéros).
+- **Galerie** par thèmes, avec un onglet 🏅 « Défis » : dinosaures, véhicules, police, soccer, hockey, sports, animaux, espace, océan, aventure, et un onglet « Mes coloriages » (en cours et terminés).
+- **92 dessins originaux**, tous au même niveau de qualité (style dessin animé, contour noir d'une case, grands yeux brillants) :
+  - 52 personnages de 80 à 100 cases de côté (8 à 18 numéros) ;
+  - 40 **grandes scènes « Défis »** ★★★ façon Happy Color : 150 × 150 cases, tout le cadre à colorier (ciel, décor, personnages), 21 à 30 numéros. Les cartes affichent les étoiles de difficulté.
 - **Coloriage au doigt ou à la souris** : un appui colorie une case, un glissé déplace l'image ; garde le doigt appuyé un instant puis glisse pour colorier plusieurs cases d'un coup (un rond de la couleur choisie entoure alors le doigt).
 - **Zoom** : pincement à deux doigts, molette, boutons ＋ / － / ⤢ ; un appui sur un dessin trop petit zoome directement dessus.
 - Les cases de la couleur choisie sont **bien visibles** : bord de la vraie couleur, centre pâle qui pulse doucement, même dézoomé ; les autres cases s'estompent. Une couleur ne peut colorier que les cases de son propre numéro.
@@ -22,6 +24,7 @@ Choisis un dessin, sélectionne une couleur numérotée et touche les cases port
 
 - **Exigence** : aucun dessin en dessous de la qualité des images importées (le lézard feuille, le petit hockeyeur). Les anciens petits pixel arts, scènes, pierres, mandalas et emojis ont été retirés, ainsi que les personnages de marques (Pokémon, Star Wars, Minecraft, jeux vidéo).
 - **Dessins vectoriels** `tools/sprites/hq-*.svg` : personnages originaux dessinés à la main en SVG (traits `#1b1b22`, couleurs plates, ombre peinte à la main en `data-noshade="1"`), convertis en grilles par `tools/sprites/build.js` : trait d'une case sans coins doublés, contour extérieur net, couleurs réunies.
+- **Scènes** `tools/sprites/sc-*.svg` (`data-full="1"`, `data-size="150"`, `data-max="30"`) : un décor complet dessiné à la main, des éléments réutilisables de `tools/sprites/parts/` (nuage, sapin, arbre, palmier, fleur, poisson, papillon, joueurs de soccer et de hockey…) et les personnages `hq-*` placés avec `<sprite src="hq-…" x y width height line="1"/>`.
 - **Images importées** `tools/sprites/ia-*.svg` (`data-raster`) : illustrations PNG/JPG converties (fond retiré, couleurs regroupées, traits noirs gardés).
 - **Peu de cases isolées** ; un dessin déjà terminé reste terminé quand son image est améliorée ; un dessin en cours garde les cases encore justes.
 

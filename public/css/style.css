@@ -182,14 +182,16 @@ button {
   position: absolute;
   top: 4px;
   left: 4px;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   background: var(--accent-2);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 1px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
 }
+.card .xl.hard { background: #ff8a3d; }
 .card.add {
   align-items: center;
   justify-content: center;
