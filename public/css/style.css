@@ -430,6 +430,29 @@ button {
 }
 .last-banner[hidden] { display: none; }
 @keyframes lastPop { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
+/* Option double tap : coin bas gauche du dessin. Gris = éteinte, mauve = allumée. */
+.dbl-toggle {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 17px;
+  letter-spacing: -4px;
+  opacity: .75;
+  filter: grayscale(1);
+  transition: background .2s, opacity .2s, filter .2s;
+}
+.dbl-toggle:active { transform: scale(.92); }
+.dbl-toggle.on {
+  background: linear-gradient(90deg, #7c5cff, #ff5fa2);
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(124, 92, 255, .45);
+}
 .zoom-ctrl {
   position: absolute;
   right: 10px;
