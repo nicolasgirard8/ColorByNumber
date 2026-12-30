@@ -16,7 +16,7 @@ Touche une couleur, puis touche les cases avec le même numéro : le dessin appa
 🪣 Seau et bombe de couleur pour remplir plus vite
 📒 Album d'autocollants : chaque dessin terminé rejoint la collection
 👨‍👩‍👦 Profils pour chaque enfant, avec sa propre progression
-📷 Transforme une photo en coloriage
+📷 Transforme une photo en coloriage, jusqu'à 250 000 cases et 96 couleurs
 
 Sans publicité, sans achats intégrés, sans Internet et sans collecte de données.
 Tout reste sur l'appareil.

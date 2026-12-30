@@ -17,7 +17,7 @@ Choisis un dessin, sélectionne une couleur numérotée et touche les cases port
 - **Profils** : « Qui joue ? » au démarrage, un avatar et un prénom par enfant ; chacun a sa progression, ses bonus et son album.
 - **Fin de dessin** : confettis, ralenti du coloriage, puis **le dessin prend vie** selon son thème (le T-rex piétine et rugit, le camion vrombit, le requin nage dans les bulles, les pierres scintillent…) ; téléchargement de l'image en PNG.
 - **Album d'autocollants** 📒 : chaque dessin terminé devient un autocollant, rangé par pages thématiques ; les dessins restants apparaissent en gris.
-- **Tes images** : transforme une image enregistrée sur la tablette en coloriage. Style « Dessin » (fond retiré, contour noir : idéal pour un dessin trouvé sur le web, pour usage privé) ou « Photo » (toute l'image), taille de 48 à 250 cases sur le grand côté (jusqu'à environ 60 000 cases) et de 8 à 48 couleurs ; l'aperçu affiche la taille de la grille, le nombre de cases et de couleurs. Les grandes grilles dézoomées sont dessinées d'un bloc (une image d'un pixel par case) pour rester fluides.
+- **Tes images** : transforme une image enregistrée sur la tablette en coloriage. Style « Dessin » (fond retiré, contour noir : idéal pour un dessin trouvé sur le web, pour usage privé) ou « Photo » (toute l'image), de 60 à 500 cases sur le grand côté (jusqu'à 250 000 cases) et de 12 à 96 couleurs. Le moteur (`public/js/photo-engine.js`) tourne dans un Worker pour ne pas figer l'écran : palette calculée sur tous les pixels dans l'espace de couleurs OKLab, petites taches isolées nettoyées, palette rangée comme un arc-en-ciel. Les photos et leur progression sont gardées dans IndexedDB (les anciennes photos y sont déplacées automatiquement).
 - **Sauvegarde automatique** de la progression dans le navigateur (stockage protégé contre l'effacement automatique), sons synthétisés (désactivables), fonctionne **hors ligne** et s'installe comme une application (PWA).
 
 ## Qualité des images
@@ -66,7 +66,8 @@ Depuis un ordinateur : `npx wrangler deploy`.
 | `public/index.html` | Structure des écrans |
 | `public/css/style.css` | Style |
 | `public/js/sprites.js` | Dessins de la galerie (généré par `tools/sprites/build.js`, ne pas modifier à la main) |
-| `public/js/generators.js` | Conversion d'images en grille numérotée (`Gen.convert`) |
+| `public/js/generators.js` | Préparation des dessins de la galerie en grilles numérotées |
+| `public/js/photo-engine.js` | Moteur « Tes images » : photo ou image → grille numérotée (Worker) |
 | `public/js/audio.js` | Effets sonores |
 | `public/js/app.js` | Galerie, jeu, gestes, sauvegarde, écran de fin |
 | `public/sw.js`, `public/manifest.webmanifest` | Mode hors ligne et installation |

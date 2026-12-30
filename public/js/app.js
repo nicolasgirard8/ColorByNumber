@@ -42,6 +42,71 @@ const store = {
 const encodeCells = (cells) => Array.from(cells, (c) => String.fromCharCode(49 + c)).join('');
 const decodeCells = (s) => Int16Array.from(s, (ch) => ch.charCodeAt(0) - 49);
 
+// ---------- Grand stockage (IndexedDB) : les photos et leur progression ----------
+// localStorage ne garde qu'environ 5 Mo : trop peu pour des grilles de 250 000 cases.
+// Tout est lu une fois au démarrage, puis gardé en mémoire ; les écritures partent en arrière-plan.
+const Vault = (() => {
+  const mem = new Map();
+  let db = null;
+  function open() {
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (ok) => { if (!settled) { settled = true; clearTimeout(timer); resolve(ok); } };
+      // Certains navigateurs ne répondent jamais à l'ouverture : on n'attend pas indéfiniment.
+      const timer = setTimeout(() => done(false), 5000);
+      let req;
+      try { req = indexedDB.open('pixel-coloriage', 1); } catch (e) { done(false); return; }
+      req.onupgradeneeded = () => req.result.createObjectStore('kv');
+      req.onerror = () => done(false);
+      req.onsuccess = () => {
+        if (settled) return;
+        // Base ouverte : la lecture peut prendre le temps qu'il faut.
+        clearTimeout(timer);
+        try {
+          const tx = req.result.transaction('kv', 'readonly');
+          const cur = tx.objectStore('kv').openCursor();
+          cur.onsuccess = () => {
+            const c = cur.result;
+            if (c) { mem.set(c.key, c.value); c.continue(); }
+          };
+          tx.oncomplete = () => { db = req.result; done(true); };
+          tx.onerror = () => done(false);
+        } catch (e) { done(false); }
+      };
+    });
+  }
+  function write(fn) {
+    if (!db) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction('kv', 'readwrite');
+        fn(tx.objectStore('kv'));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = tx.onabort = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  }
+  return {
+    open,
+    get: (k) => mem.get(k),
+    keys: (prefix) => [...mem.keys()].filter((k) => k.startsWith(prefix)),
+    set(k, v) { mem.set(k, v); return write((st) => st.put(v, k)); },
+    del(k) { mem.delete(k); return write((st) => st.delete(k)); },
+  };
+})();
+
+// Cases d'une photo : un octet par case (0 = vide, sinon numéro de couleur + 1).
+const packCells = (cells) => Uint8Array.from(cells, (c) => c + 1);
+const unpackCells = (u8) => Int16Array.from(u8, (v) => v - 1);
+// Cases coloriées : un bit par case.
+function packDone(fill, cells) {
+  const bits = new Uint8Array((cells.length + 7) >> 3);
+  for (let i = 0; i < cells.length; i++) if (cells[i] >= 0 && fill[i] === cells[i]) bits[i >> 3] |= 1 << (i & 7);
+  return bits;
+}
+// Couleur [r, g, b] en un entier RGBA, pour écrire les images case par case.
+const rgba32 = ([r, g, b]) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+
 // ---------- Profils ----------
 // Chaque enfant a son profil : sa progression, ses bonus et son album sont séparés.
 const AVATARS = ['🦖', '🚒', '🚀', '🦈', '🐉', '🦄', '🐱', '🐶', '🦁', '🐼', '⚽', '🌈', '🤖', '🦋', '🐸', '👑'];
@@ -75,17 +140,46 @@ function loadLibrary() {
   // Seulement des dessins de grande qualité (tools/sprites), puis les photos de l'enfant.
   GAME_ART.forEach((a) => addImage(Gen.fromArt(a)));
 
-  store.get('photos', []).forEach((p) => {
-    addImage({ id: p.id, name: p.name, cat: 'photos', w: p.w, h: p.h, palette: p.palette, cells: decodeCells(p.cells), custom: true });
+  Vault.keys('photo.').map((k) => Vault.get(k)).sort((a, b) => a.n - b.n).forEach((p) => {
+    addImage({ id: p.id, name: p.name, cat: 'photos', w: p.w, h: p.h, palette: p.palette, cells: unpackCells(p.cells), custom: true });
   });
+}
+
+// Les photos enregistrées avant le grand stockage passent dans IndexedDB (une seule fois).
+function migratePhotos() {
+  const old = store.get('photos', null);
+  if (!old || !old.length) return Promise.resolve();
+  const writes = old.map((p, n) => (Vault.get('photo.' + p.id) ? Promise.resolve(true) : Vault.set('photo.' + p.id, {
+    id: p.id, name: p.name, w: p.w, h: p.h, palette: p.palette, cells: packCells(decodeCells(p.cells)), n,
+  })));
+  // L'ancienne copie n'est effacée que si tout est bien enregistré.
+  return Promise.all(writes).then((oks) => { if (oks.every(Boolean)) store.del('photos'); });
+}
+
+// Progression d'une photo : dans IndexedDB ; l'ancienne sauvegarde est reprise au premier accès.
+const photoKey = (img, pid = profile.id) => 'p.' + pid + '.' + img.id;
+function readProgress(img) {
+  if (!img.custom) return store.get(pk('p.' + img.id), null);
+  let p = Vault.get(photoKey(img));
+  if (!p) {
+    p = store.get(pk('p.' + img.id), null);
+    if (p) Vault.set(photoKey(img), p).then((ok) => { if (ok) store.del(pk('p.' + img.id)); });
+  }
+  return p || null;
 }
 
 // Progression : `fill[i]` = couleur posée (-1 si vide), `order` = ordre des bonnes cases.
 function loadProgress(img) {
-  const p = store.get(pk('p.' + img.id), null);
+  const p = readProgress(img);
   const n = img.w * img.h;
+  const bitsOk = p && p.b && p.b.length === (n + 7) >> 3;
   // Un dessin terminé reste terminé, même si son image a été améliorée depuis.
-  if (p && p.d) return { fill: Int16Array.from(img.cells), order: p.s && p.s.length === n ? (p.o || []) : [] };
+  if (p && p.d) return { fill: Int16Array.from(img.cells), order: bitsOk || (p.s && p.s.length === n) ? Array.from(p.o || []) : [] };
+  if (bitsOk) {
+    const fill = new Int16Array(n).fill(-1);
+    for (let i = 0; i < n; i++) if (p.b[i >> 3] & (1 << (i & 7))) fill[i] = img.cells[i];
+    return { fill, order: Array.from(p.o || []) };
+  }
   if (p && p.s && p.s.length === n) {
     // Si le dessin a été redessiné, on ne garde que les cases encore justes.
     const fill = decodeCells(p.s);
@@ -97,7 +191,7 @@ function loadProgress(img) {
 }
 
 function progressSummary(img) {
-  const p = store.get(pk('p.' + img.id), null);
+  const p = readProgress(img);
   if (!p) return { started: false, done: false, pct: 0 };
   return { started: true, done: !!p.d, pct: p.c ? p.c / img.total : 0 };
 }
@@ -152,18 +246,19 @@ function drawPicture(canvas, img, fill, px) {
   canvas.width = img.w * px;
   canvas.height = img.h * px;
   const g = canvas.getContext('2d');
-  const data = g.createImageData(img.w, img.h);
-  for (let i = 0; i < img.cells.length; i++) {
-    const c = img.cells[i];
-    let rgb;
-    if (c < 0) rgb = [255, 255, 255];
-    else if (fill && fill[i] === c) rgb = Gen.hexToRgb(img.palette[c]);
-    else rgb = grayFor(img.palette[c]);
-    data.data.set([rgb[0], rgb[1], rgb[2], 255], i * 4);
-  }
   const tmp = document.createElement('canvas');
   tmp.width = img.w; tmp.height = img.h;
-  tmp.getContext('2d').putImageData(data, 0, 0);
+  const tg = tmp.getContext('2d');
+  const data = tg.createImageData(img.w, img.h);
+  const out = new Uint32Array(data.data.buffer);
+  const pal = img.palette.map((h) => rgba32(Gen.hexToRgb(h)));
+  const gray = img.palette.map((h) => rgba32(grayFor(h)));
+  const white = rgba32([255, 255, 255]);
+  for (let i = 0; i < img.cells.length; i++) {
+    const c = img.cells[i];
+    out[i] = c < 0 ? white : fill && fill[i] === c ? pal[c] : gray[c];
+  }
+  tg.putImageData(data, 0, 0);
   g.imageSmoothingEnabled = false;
   g.drawImage(tmp, 0, 0, canvas.width, canvas.height);
 }
@@ -176,7 +271,7 @@ function renderTabs() {
   tabs.innerHTML = '';
   // Seulement les catégories qui ont des dessins (« Mes photos » et « Mes coloriages » toujours).
   CATS.filter((c) => ['all', 'photos', 'mine'].includes(c.id)
-    || (c.id === 'defis' ? library.some((i) => difficulty(i) === 3) : library.some((i) => i.cat === c.id))).forEach((c) => {
+    || (c.id === 'defis' ? library.some((i) => !i.custom && difficulty(i) === 3) : library.some((i) => i.cat === c.id))).forEach((c) => {
     const b = document.createElement('button');
     b.className = 'tab' + (c.id === currentTab ? ' on' : '');
     b.textContent = c.icon + ' ' + c.name;
@@ -232,7 +327,7 @@ function renderGrid() {
 
   let items = library;
   if (currentTab === 'mine') items = library.filter((img) => progressSummary(img).started);
-  else if (currentTab === 'defis') items = library.filter((img) => difficulty(img) === 3);
+  else if (currentTab === 'defis') items = library.filter((img) => !img.custom && difficulty(img) === 3);
   else if (currentTab !== 'all') items = library.filter((img) => img.cat === currentTab);
 
   if (!items.length && currentTab !== 'photos') {
@@ -365,11 +460,13 @@ const Game = (() => {
   function saveNow() {
     if (!img) return;
     clearTimeout(saveTimer);
-    store.set(pk('p.' + img.id), { s: encodeCells(fill), o: order, c: doneCount, d: finished });
+    if (img.custom) Vault.set(photoKey(img), { b: packDone(fill, img.cells), o: Int32Array.from(order), c: doneCount, d: finished });
+    else store.set(pk('p.' + img.id), { s: encodeCells(fill), o: order, c: doneCount, d: finished });
   }
   function saveSoon() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveNow, 400);
+    // Les très grands dessins sont enregistrés un peu moins souvent pendant qu'on colorie.
+    saveTimer = setTimeout(saveNow, img && img.total > 40000 ? 1500 : 400);
   }
 
   // ----- Caméra -----
@@ -545,7 +642,8 @@ const Game = (() => {
     }
     // Tri par distance pour un effet « vague » depuis le point touché.
     const ox = idx % img.w, oy = Math.floor(idx / img.w);
-    zone.sort((a, b) => Math.hypot(a % img.w - ox, Math.floor(a / img.w) - oy) - Math.hypot(b % img.w - ox, Math.floor(b / img.w) - oy));
+    const d2 = (i) => (i % img.w - ox) ** 2 + (Math.floor(i / img.w) - oy) ** 2;
+    zone.sort((a, b) => d2(a) - d2(b));
     Sound.splash();
     vibrate(25);
     select(target);
@@ -707,9 +805,9 @@ const Game = (() => {
       img.faded = img.fadedRgb.map(([r, g, b]) => `rgb(${r},${g},${b})`);
     }
     const faded = img.faded;
-    if (s < 5 && !showNumbers && x1 >= x0 && y1 >= y0) {
-      // Toutes petites cases (dessin énorme vu en entier) : une image d'un pixel par case,
-      // agrandie d'un coup, au lieu de dizaines de milliers de rectangles.
+    if (!showNumbers && x1 >= x0 && y1 >= y0) {
+      // Petites cases sans numéros : une image d'un pixel par case, agrandie d'un coup,
+      // au lieu de dizaines de milliers de rectangles (indispensable pour les très grands dessins).
       drawCellsFast(x0, y0, x1, y1, s, highlightColor, hl);
     } else {
       // Contour léger du dessin.
@@ -813,8 +911,7 @@ const Game = (() => {
   let lastHudCount = -1;
   let pulseTimer = 0;
 
-  let fastCv = null, fastCtx = null;
-  const rgba32 = ([r, g, b]) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  let fastCv = null, fastCtx = null, fastData = null;
   function drawCellsFast(x0, y0, x1, y1, s, highlightColor, hl) {
     const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
     if (!fastCv || fastCv.width < bw || fastCv.height < bh) {
@@ -824,8 +921,10 @@ const Game = (() => {
     }
     if (!img.u32) img.u32 = { pal: img.palette.map((h) => rgba32(Gen.hexToRgb(h))), faded: img.fadedRgb.map(rgba32) };
     const pal = img.u32.pal, fad = img.u32.faded, hot = hl ? rgba32(hl.blend) : 0;
-    const data = fastCtx.createImageData(bw, bh);
+    if (!fastData || fastData.width !== bw || fastData.height !== bh) fastData = fastCtx.createImageData(bw, bh);
+    const data = fastData;
     const out = new Uint32Array(data.data.buffer);
+    out.fill(0);
     for (let y = 0; y < bh; y++) {
       const row = (y0 + y) * img.w + x0;
       for (let x = 0; x < bw; x++) {
@@ -901,7 +1000,8 @@ const Game = (() => {
   // Garder le doigt appuyé un instant puis glisser colorie en continu.
   board.addEventListener('pointerdown', (e) => {
     Sound.unlock();
-    if (!img) return;
+    // Les boutons de zoom sont posés sur le dessin : leur appui ne doit pas toucher le dessin.
+    if (!img || e.target.closest('button')) return;
     board.setPointerCapture(e.pointerId);
     const p = local(e);
     pointers.set(e.pointerId, p);
@@ -1051,13 +1151,14 @@ const Game = (() => {
 
   function reset() {
     store.del(pk('p.' + img.id));
+    if (img.custom) Vault.del(photoKey(img));
     open(img);
   }
 
   function removeCustom() {
     const id = img.id;
-    profiles.forEach((pr) => store.del('u.' + pr.id + '.p.' + id));
-    store.set('photos', store.get('photos', []).filter((p) => p.id !== id));
+    profiles.forEach((pr) => { store.del('u.' + pr.id + '.p.' + id); Vault.del(photoKey(img, pr.id)); });
+    Vault.del('photo.' + id);
     const k = library.findIndex((x) => x.id === id);
     if (k >= 0) library.splice(k, 1);
     byId.delete(id);
@@ -1095,32 +1196,38 @@ const Done = (() => {
 
   function playReplay() {
     cancelAnimationFrame(replayRaf);
-    const px = Math.max(2, Math.floor(320 / Math.max(img.w, img.h)));
+    // Au moins 2 pixels par case, sauf pour les très grands dessins (déjà assez fins).
+    const px = Math.max(Math.max(img.w, img.h) > 320 ? 1 : 2, Math.floor(320 / Math.max(img.w, img.h)));
     const g = replay.getContext('2d');
     replay.width = img.w * px;
     replay.height = img.h * px;
     // Les cases coloriées sans ordre connu (anciennes sauvegardes) sont ajoutées à la fin.
-    const seen = new Set(order);
-    for (let i = 0; i < img.cells.length; i++) if (img.cells[i] >= 0 && !seen.has(i)) order.push(i);
-    g.fillStyle = '#fff';
-    g.fillRect(0, 0, replay.width, replay.height);
-    for (let i = 0; i < img.cells.length; i++) {
-      const c = img.cells[i];
-      if (c < 0) continue;
-      const [r, gg, b] = grayFor(img.palette[c]);
-      g.fillStyle = `rgb(${r},${gg},${b})`;
-      g.fillRect((i % img.w) * px, Math.floor(i / img.w) * px, px, px);
-    }
+    const seen = new Uint8Array(img.cells.length);
+    order.forEach((i) => { seen[i] = 1; });
+    for (let i = 0; i < img.cells.length; i++) if (img.cells[i] >= 0 && !seen[i]) order.push(i);
+    // Image d'un pixel par case, agrandie à chaque étape : rapide même avec 250 000 cases.
+    const base = document.createElement('canvas');
+    base.width = img.w; base.height = img.h;
+    const bg = base.getContext('2d');
+    const data = bg.createImageData(img.w, img.h);
+    const out = new Uint32Array(data.data.buffer);
+    const pal = img.palette.map((h) => rgba32(Gen.hexToRgb(h)));
+    const gray = img.palette.map((h) => rgba32(grayFor(h)));
+    const white = rgba32([255, 255, 255]);
+    for (let i = 0; i < img.cells.length; i++) out[i] = img.cells[i] < 0 ? white : gray[img.cells[i]];
+    const paintFrame = () => {
+      bg.putImageData(data, 0, 0);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(base, 0, 0, replay.width, replay.height);
+    };
+    paintFrame();
     const dur = Math.min(4500, 1500 + order.length * 3);
     const t0 = performance.now();
     let k = 0;
     const step = (now) => {
       const target = Math.min(order.length, Math.ceil(((now - t0) / dur) * order.length));
-      for (; k < target; k++) {
-        const i = order[k];
-        g.fillStyle = img.palette[img.cells[i]];
-        g.fillRect((i % img.w) * px, Math.floor(i / img.w) * px, px, px);
-      }
+      for (; k < target; k++) out[order[k]] = pal[img.cells[order[k]]];
+      paintFrame();
       if (k < order.length) replayRaf = requestAnimationFrame(step);
       else replayRaf = requestAnimationFrame(() => alive(px));
     };
@@ -1389,6 +1496,7 @@ const Profiles = (() => {
     dialog('Supprimer ' + (p.name || 'ce joueur') + ' ?', 'Ses dessins et son album seront effacés.', [
       { label: 'Supprimer', cls: 'danger', action: () => {
         removeKeys(STORE + 'u.' + p.id + '.');
+        Vault.keys('p.' + p.id + '.').forEach((k) => Vault.del(k));
         profiles = profiles.filter((x) => x !== p);
         store.set('profiles', profiles);
         if (profile === p) profile = null;
@@ -1478,6 +1586,54 @@ const Album = (() => {
 // ---------- Import de photo ----------
 let importSource = null;
 let importResult = null;
+let importTicket = 0;
+
+// Calcul du coloriage dans un Worker : l'écran reste fluide pendant la préparation.
+// Sans Worker (ou s'il échoue), le même moteur tourne dans la page.
+const Engine = (() => {
+  const STALE = new Error('remplacé');
+  let worker = null;   // null : pas encore créé ; false : indisponible
+  let cur = null;
+  let seq = 0;
+  const local = (job) => setTimeout(() => {
+    try { job.resolve(PhotoEngine.run(job.make())); } catch (e) { job.reject(e); }
+  }, 30);
+  function start() {
+    try {
+      worker = new Worker('js/photo-engine.js');
+      worker.onmessage = (e) => {
+        if (!cur || e.data.id !== cur.id) return;
+        const job = cur;
+        cur = null;
+        if (e.data.error) job.reject(new Error(e.data.error));
+        else job.resolve(e.data.res);
+      };
+      worker.onerror = (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        worker = false;
+        if (cur) { const job = cur; cur = null; local(job); }
+      };
+    } catch (e) { worker = false; }
+  }
+  // `make()` prépare l'image (appelé de nouveau si le Worker échoue en route).
+  function run(make) {
+    return new Promise((resolve, reject) => {
+      if (cur) {
+        // Un nouveau réglage remplace le calcul en cours.
+        cur.reject(STALE);
+        cur = null;
+        if (worker) { worker.terminate(); worker = null; }
+      }
+      if (worker === null && typeof Worker !== 'undefined') start();
+      const job = { id: ++seq, resolve, reject, make };
+      if (!worker) { local(job); return; }
+      cur = job;
+      const data = make();
+      worker.postMessage({ id: job.id, job: data }, [data.data.buffer]);
+    });
+  }
+  return { run, STALE };
+})();
 
 function segValue(id) {
   const v = document.querySelector(`#${id} .on`).dataset.v;
@@ -1498,6 +1654,7 @@ function openImport() {
   Sound.tap();
   importSource = null;
   importResult = null;
+  importTicket++;
   $('file-input').value = '';
   $('file-label').hidden = false;
   $('import-preview').hidden = true;
@@ -1520,41 +1677,69 @@ $('file-input').addEventListener('change', () => {
   image.src = url;
 });
 
-function updateImportPreview() {
-  if (!importSource) return;
+// Image de travail : la photo réduite à quelques pixels par case (fait dans la page, qui sait dessiner).
+function makeImportJob() {
+  const size = segValue('seg-size'), colors = segValue('seg-colors');
   // « Dessin » : fond retiré et contour noir, idéal pour une image de coloriage
   // trouvée sur le web. « Photo » : garde toute l'image et ses nuances.
   const drawing = segValue('seg-style') === 'dessin';
-  const res = Gen.convert(importSource, {
-    size: segValue('seg-size'), colors: segValue('seg-colors'), removeBg: drawing, outline: drawing, crop: drawing,
-  });
-  importResult = Gen.build({}, res.w, res.h, res.palette, res.cells);
-  const cv = $('import-preview');
-  drawPicture(cv, importResult, importResult.cells, Math.max(1, Math.floor(520 / Math.max(res.w, res.h))));
-  cv.hidden = false;
-  const cases = importResult.cells.reduce((s, c) => s + (c >= 0 ? 1 : 0), 0);
-  $('import-info').textContent = res.w + ' × ' + res.h + ' cases · ' + cases.toLocaleString('fr-CA') + ' à colorier · ' + importResult.palette.length + ' couleurs';
-  $('import-info').hidden = false;
-  $('file-label').hidden = true;
-  $('import-ok').disabled = false;
+  const sw = importSource.naturalWidth || importSource.width, sh = importSource.naturalHeight || importSource.height;
+  const { W, H } = PhotoEngine.workSize(size, sw, sh);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(importSource, 0, 0, W, H);
+  return { data: g.getImageData(0, 0, W, H).data, W, H, size, colors, drawing };
 }
 
-$('import-cancel').onclick = () => { $('import').hidden = true; };
+function updateImportPreview() {
+  if (!importSource) return;
+  const ticket = ++importTicket;
+  $('import-ok').disabled = true;
+  $('import-info').textContent = 'Préparation du coloriage…';
+  $('import-info').hidden = false;
+  $('import-preview').classList.add('busy');
+  $('file-label').hidden = true;
+  Engine.run(makeImportJob).then((res) => {
+    if (ticket !== importTicket) return;
+    importResult = { w: res.w, h: res.h, palette: res.palette, cells: res.cells };
+    const cv = $('import-preview');
+    const px = Math.max(1, Math.floor(520 / Math.max(res.w, res.h)));
+    drawPicture(cv, importResult, importResult.cells, px);
+    // Très grande grille : l'aperçu est réduit, en douceur plutôt qu'en escalier.
+    cv.style.imageRendering = px >= 2 ? 'pixelated' : 'auto';
+    cv.classList.remove('busy');
+    cv.hidden = false;
+    let cases = 0;
+    for (let i = 0; i < res.cells.length; i++) if (res.cells[i] >= 0) cases++;
+    const long = Math.max(importSource.naturalWidth || importSource.width, importSource.naturalHeight || importSource.height);
+    $('import-info').textContent = res.w + ' × ' + res.h + ' cases · ' + cases.toLocaleString('fr-CA') + ' à colorier · '
+      + res.palette.length + ' couleurs' + (long < segValue('seg-size') ? ' · petite image : peu de détails' : '');
+    $('import-ok').disabled = cases === 0;
+  }, (err) => {
+    if (err === Engine.STALE || ticket !== importTicket) return;
+    $('import-preview').classList.remove('busy');
+    $('import-info').textContent = 'Impossible de préparer cette image';
+  });
+}
+
+$('import-cancel').onclick = () => { importTicket++; $('import').hidden = true; };
 $('import-ok').onclick = () => {
   if (!importResult) return;
-  const photos = store.get('photos', []);
-  const n = photos.length + 1;
+  const mine = Vault.keys('photo.').map((k) => Vault.get(k));
   const entry = {
     id: 'photo' + Date.now().toString(36),
-    name: 'Ma photo ' + n,
+    name: 'Ma photo ' + (mine.length + 1),
     w: importResult.w,
     h: importResult.h,
     palette: importResult.palette,
-    cells: encodeCells(importResult.cells),
+    cells: packCells(importResult.cells),
+    n: mine.reduce((m, p) => Math.max(m, (p.n || 0) + 1), 0),
   };
-  photos.push(entry);
-  if (!store.set('photos', photos)) { toast('Plus de place pour enregistrer'); return; }
-  const img = { ...entry, cat: 'photos', cells: importResult.cells, custom: true };
+  Vault.set('photo.' + entry.id, entry).then((ok) => { if (!ok) toast('Plus de place : cette photo ne sera pas gardée', 3500); });
+  const img = { ...entry, cat: 'photos', cells: Int16Array.from(importResult.cells), custom: true };
   addImage(img);
   $('import').hidden = true;
   renderGrid();
@@ -1562,13 +1747,15 @@ $('import-ok').onclick = () => {
 };
 
 // ---------- Démarrage ----------
-loadLibrary();
-if (!CATS.some((c) => c.id === currentTab)) currentTab = 'all';
 // Demande au navigateur de ne pas effacer les données du jeu de lui-même.
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-if (profiles.length === 1) Profiles.use(profiles[0]);
-else Profiles.show();
-$('loading').hidden = true;
+Vault.open().then(migratePhotos).catch(() => {}).then(() => {
+  loadLibrary();
+  if (!CATS.some((c) => c.id === currentTab)) currentTab = 'all';
+  if (profiles.length === 1) Profiles.use(profiles[0]);
+  else Profiles.show();
+  $('loading').hidden = true;
+});
 
 // ---------- Application Android (Capacitor) ----------
 const Native = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null;
