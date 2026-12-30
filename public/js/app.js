@@ -435,8 +435,7 @@ const Game = (() => {
       else remaining[c]++;
     }
     finished = doneCount === img.total;
-    // Première couleur choisie : la plus proche d'être finie (la première de la palette rangée).
-    selected = Math.max(0, paletteOrder().find((c) => remaining[c] > 0) ?? 0);
+    selected = Math.max(0, remaining.findIndex((r) => r > 0));
     tool = 'brush';
     showScreen('game');
     buildPalette();
@@ -566,30 +565,13 @@ const Game = (() => {
     // Petite fête : confettis autour du rond et bravo.
     if (sw) swatchParty(sw, img.palette[c]);
     toast('Bravo, couleur ' + (c + 1) + ' terminée ! 🎉', 2200);
-    // La couleur finie part au bout de la palette ; les autres se rangent (presque finies d'abord).
-    // C'est le seul moment où la palette bouge : jamais pendant qu'on colorie une couleur.
-    setTimeout(() => { if (img) sortPalette(); }, 650);
-    // Passe automatiquement à la couleur la plus proche d'être finie.
+    // Passe automatiquement à la couleur suivante non terminée (numéro suivant).
     if (c === selected) {
-      const next = paletteOrder().find((n) => remaining[n] > 0);
-      if (next !== undefined) select(next);
+      for (let k = 1; k <= img.palette.length; k++) {
+        const n = (c + k) % img.palette.length;
+        if (remaining[n] > 0) { select(n); break; }
+      }
     }
-  }
-
-  // Ordre d'affichage : les couleurs presque finies d'abord, les terminées à la fin.
-  function paletteOrder() {
-    return img.palette.map((_, c) => c).sort((a, b) => {
-      const da = remaining[a] === 0, db = remaining[b] === 0;
-      if (da !== db) return da ? 1 : -1;
-      return remaining[a] - remaining[b] || a - b;
-    });
-  }
-  // CSS `order` : les ronds changent de place sans être recréés (le numéro reste le même).
-  function sortPalette() {
-    const pal = $('palette');
-    paletteOrder().forEach((c, k) => { if (pal.children[c]) pal.children[c].style.order = k; });
-    const sw = pal.children[selected];
-    if (sw && sw.scrollIntoView) sw.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }
 
   function swatchParty(sw, hex) {
@@ -745,7 +727,6 @@ const Game = (() => {
       pal.appendChild(sw);
     });
     refreshPalette();
-    sortPalette();
   }
 
   // 1 234 → « 1,2k », 23 456 → « 23k » : la pastille reste petite.
