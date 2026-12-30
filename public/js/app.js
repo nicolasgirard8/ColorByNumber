@@ -435,7 +435,8 @@ const Game = (() => {
       else remaining[c]++;
     }
     finished = doneCount === img.total;
-    selected = Math.max(0, remaining.findIndex((r) => r > 0));
+    // Première couleur choisie : la plus proche d'être finie (la première de la palette rangée).
+    selected = Math.max(0, paletteOrder().find((c) => remaining[c] > 0) ?? 0);
     tool = 'brush';
     showScreen('game');
     buildPalette();
@@ -452,6 +453,7 @@ const Game = (() => {
 
   function close() {
     saveNow();
+    $('last-banner').hidden = true;
     img = null;
     goHome();
   }
@@ -561,12 +563,50 @@ const Game = (() => {
       finish();
       return;
     }
-    // Passe automatiquement à la couleur suivante non terminée.
+    // Petite fête : confettis autour du rond et bravo.
+    if (sw) swatchParty(sw, img.palette[c]);
+    toast('Bravo, couleur ' + (c + 1) + ' terminée ! 🎉', 2200);
+    // La couleur finie part au bout de la palette ; les autres se rangent (presque finies d'abord).
+    // C'est le seul moment où la palette bouge : jamais pendant qu'on colorie une couleur.
+    setTimeout(() => { if (img) sortPalette(); }, 650);
+    // Passe automatiquement à la couleur la plus proche d'être finie.
     if (c === selected) {
-      for (let k = 1; k <= img.palette.length; k++) {
-        const n = (c + k) % img.palette.length;
-        if (remaining[n] > 0) { select(n); break; }
-      }
+      const next = paletteOrder().find((n) => remaining[n] > 0);
+      if (next !== undefined) select(next);
+    }
+  }
+
+  // Ordre d'affichage : les couleurs presque finies d'abord, les terminées à la fin.
+  function paletteOrder() {
+    return img.palette.map((_, c) => c).sort((a, b) => {
+      const da = remaining[a] === 0, db = remaining[b] === 0;
+      if (da !== db) return da ? 1 : -1;
+      return remaining[a] - remaining[b] || a - b;
+    });
+  }
+  // CSS `order` : les ronds changent de place sans être recréés (le numéro reste le même).
+  function sortPalette() {
+    const pal = $('palette');
+    paletteOrder().forEach((c, k) => { if (pal.children[c]) pal.children[c].style.order = k; });
+    const sw = pal.children[selected];
+    if (sw && sw.scrollIntoView) sw.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+
+  function swatchParty(sw, hex) {
+    const r = sw.getBoundingClientRect();
+    const colors = [hex, '#ffd93b', '#ff5fa2', '#7c5cff', '#7ed8b8'];
+    for (let k = 0; k < 14; k++) {
+      const p = document.createElement('span');
+      p.className = 'party';
+      const a = (k / 14) * Math.PI * 2 + Math.random() * 0.4;
+      const d = 34 + Math.random() * 26;
+      p.style.left = r.left + r.width / 2 + 'px';
+      p.style.top = r.top + r.height / 2 + 'px';
+      p.style.background = colors[k % colors.length];
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+      p.style.setProperty('--dy', Math.sin(a) * d - 18 + 'px');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 900);
     }
   }
 
@@ -697,11 +737,19 @@ const Game = (() => {
       dot.style.background = hex;
       dot.style.color = textColorFor(hex);
       sw.appendChild(dot);
+      // Nombre de cases qui restent pour cette couleur.
+      const left = document.createElement('span');
+      left.className = 'left';
+      sw.appendChild(left);
       sw.onclick = () => { Sound.tap(); select(c); };
       pal.appendChild(sw);
     });
     refreshPalette();
+    sortPalette();
   }
+
+  // 1 234 → « 1,2k », 23 456 → « 23k » : la pastille reste petite.
+  const shortCount = (n) => (n < 1000 ? String(n) : n < 10000 ? (Math.floor(n / 100) / 10).toString().replace('.', ',') + 'k' : Math.floor(n / 1000) + 'k');
 
   function refreshPalette() {
     const pal = $('palette');
@@ -711,6 +759,7 @@ const Game = (() => {
       sw.classList.toggle('done', done);
       sw.classList.toggle('sel', c === selected && !finished);
       sw.querySelector('.dot').textContent = done ? '✓' : String(c + 1);
+      sw.querySelector('.left').textContent = done ? '' : shortCount(remaining[c]);
       sw.style.setProperty('--p', (360 * (totals[c] - remaining[c])) / totals[c] + 'deg');
     });
   }
@@ -862,6 +911,8 @@ const Game = (() => {
       }
     }
 
+    drawLastCells(highlightColor, s, now);
+
     let animating = !!camAnim;
     if (brush && mode === 'paint') {
       // Rond autour du doigt : le coloriage en glissant est actif, avec la couleur choisie.
@@ -910,6 +961,74 @@ const Game = (() => {
   }
   let lastHudCount = -1;
   let pulseTimer = 0;
+
+  // ----- Dernières cases d'une couleur -----
+  // Sous 10 cases restantes, elles clignotent sur le dessin (contour mauve et rose) ;
+  // celles hors de l'écran sont signalées par une flèche au bord, vers où aller.
+  const LAST = 10;
+  let lastKey = '', lastList = [];
+  function lastCellsOf(c) {
+    const key = img.id + ':' + c + ':' + remaining[c];
+    if (key !== lastKey) {
+      lastKey = key;
+      lastList = [];
+      if (remaining[c] > 0 && remaining[c] < LAST) {
+        for (let i = 0; i < img.cells.length; i++) if (img.cells[i] === c && fill[i] !== c) lastList.push(i);
+      }
+    }
+    return lastList;
+  }
+  function drawLastCells(c, s, now) {
+    const banner = $('last-banner');
+    const n = c >= 0 ? remaining[c] : 0;
+    const on = n > 0 && n < LAST;
+    if (banner.hidden === on) banner.hidden = !on;
+    if (!on) return;
+    const txt = n === 1 ? "Plus qu'une case ! 👀" : 'Plus que ' + n + ' cases ! 👀';
+    if (banner.textContent !== txt) banner.textContent = txt;
+    const t = now / 1000;
+    const k = 0.5 + 0.5 * Math.sin(t * Math.PI * 3);
+    const m = 26;
+    lastCellsOf(c).forEach((i, j) => {
+      const col = (Math.floor(t * 2.5) + j) % 2 ? '#ff5fa2' : '#7c5cff';
+      const cx = cam.ox + (i % img.w + 0.5) * s, cy = cam.oy + (Math.floor(i / img.w) + 0.5) * s;
+      if (cx >= 0 && cx <= W && cy >= 0 && cy <= H) {
+        // Anneau assez grand pour se voir même quand une case fait moins d'un pixel.
+        const r = Math.max(s * 0.8, 13) + k * 5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.stroke();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = col;
+        ctx.stroke();
+        return;
+      }
+      // Hors de l'écran : bulle au bord, avec une pointe vers la case.
+      let ex = Math.max(m, Math.min(W - m, cx)), ey = Math.max(m + 40, Math.min(H - m, cy));
+      // Pas sous les boutons de zoom (coin bas droit).
+      if (ex > W - 64 && ey > H - 170) { if (cy > H) ex = Math.min(ex, W - 70); else ey = Math.min(ey, H - 176); }
+      const a = Math.atan2(cy - ey, cx - ex);
+      ctx.save();
+      ctx.translate(ex, ey);
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.lineTo(8, -10);
+      ctx.lineTo(8, 10);
+      ctx.closePath();
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, 11 + k * 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#fff';
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
 
   let fastCv = null, fastCtx = null, fastData = null;
   function drawCellsFast(x0, y0, x1, y1, s, highlightColor, hl) {
@@ -1125,6 +1244,7 @@ const Game = (() => {
   $('tool-hint').onclick = hint;
   $('tool-bomb').onclick = () => toggleTool('bomb');
   $('tool-bucket').onclick = () => toggleTool('bucket');
+  $('last-banner').onclick = () => hint();
   $('zoom-in').onclick = () => zoomAt(1.5, W / 2, H / 2, true);
   $('zoom-out').onclick = () => zoomAt(1 / 1.5, W / 2, H / 2, true);
   $('zoom-fit').onclick = () => fit(true);
