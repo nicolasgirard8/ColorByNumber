@@ -703,45 +703,48 @@ const Game = (() => {
     const hl = highlightColor >= 0 ? highlightStyle(highlightColor, now) : null;
     // Teintes pâles des cases pas encore coloriées : calculées une fois par couleur.
     if (!img.faded) {
-      img.faded = img.palette.map((hex) => {
-        const [r, g, b] = grayFor(hex);
-        return `rgb(${(r + 255 * 1.2) / 2.2 | 0},${(g + 255 * 1.2) / 2.2 | 0},${(b + 255 * 1.2) / 2.2 | 0})`;
-      });
+      img.fadedRgb = img.palette.map((hex) => grayFor(hex).map((v) => (v + 255 * 1.2) / 2.2 | 0));
+      img.faded = img.fadedRgb.map(([r, g, b]) => `rgb(${r},${g},${b})`);
     }
     const faded = img.faded;
-
-    // Contour léger du dessin.
-    ctx.fillStyle = '#f2f0f7';
-    for (let y = y0; y <= y1; y++) {
-      for (let x = x0; x <= x1; x++) {
-        if (img.cells[y * img.w + x] >= 0) ctx.fillRect(cam.ox + x * s, cam.oy + y * s, s, s);
+    if (s < 5 && !showNumbers && x1 >= x0 && y1 >= y0) {
+      // Toutes petites cases (dessin énorme vu en entier) : une image d'un pixel par case,
+      // agrandie d'un coup, au lieu de dizaines de milliers de rectangles.
+      drawCellsFast(x0, y0, x1, y1, s, highlightColor, hl);
+    } else {
+      // Contour léger du dessin.
+      ctx.fillStyle = '#f2f0f7';
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          if (img.cells[y * img.w + x] >= 0) ctx.fillRect(cam.ox + x * s, cam.oy + y * s, s, s);
+        }
       }
-    }
 
-    for (let y = y0; y <= y1; y++) {
-      for (let x = x0; x <= x1; x++) {
-        const i = y * img.w + x;
-        const c = img.cells[i];
-        if (c < 0) continue;
-        const px = cam.ox + x * s, py = cam.oy + y * s;
-        const target = c === highlightColor ? hl : null;
-        if (fill[i] === c) {
-          ctx.fillStyle = img.palette[c];
-          ctx.fillRect(px - 0.3, py - 0.3, s + 0.6, s + 0.6);
-          continue;
-        }
-        if (target) {
-          // Case à colorier : bord de la vraie couleur et centre pâle qui pulse.
-          ctx.fillStyle = target.edge;
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const i = y * img.w + x;
+          const c = img.cells[i];
+          if (c < 0) continue;
+          const px = cam.ox + x * s, py = cam.oy + y * s;
+          const target = c === highlightColor ? hl : null;
+          if (fill[i] === c) {
+            ctx.fillStyle = img.palette[c];
+            ctx.fillRect(px - 0.3, py - 0.3, s + 0.6, s + 0.6);
+            continue;
+          }
+          if (target) {
+            // Case à colorier : bord de la vraie couleur et centre pâle qui pulse.
+            ctx.fillStyle = target.edge;
+            ctx.fillRect(px + gap, py + gap, s - gap * 2, s - gap * 2);
+            const inset = gap + Math.max(1, s * 0.12);
+            ctx.fillStyle = target.fill;
+            ctx.fillRect(px + inset, py + inset, s - inset * 2, s - inset * 2);
+            continue;
+          }
+          // Les autres cases s'estompent pour ne pas distraire.
+          ctx.fillStyle = faded[c];
           ctx.fillRect(px + gap, py + gap, s - gap * 2, s - gap * 2);
-          const inset = gap + Math.max(1, s * 0.12);
-          ctx.fillStyle = target.fill;
-          ctx.fillRect(px + inset, py + inset, s - inset * 2, s - inset * 2);
-          continue;
         }
-        // Les autres cases s'estompent pour ne pas distraire.
-        ctx.fillStyle = faded[c];
-        ctx.fillRect(px + gap, py + gap, s - gap * 2, s - gap * 2);
       }
     }
 
@@ -810,6 +813,33 @@ const Game = (() => {
   let lastHudCount = -1;
   let pulseTimer = 0;
 
+  let fastCv = null, fastCtx = null;
+  const rgba32 = ([r, g, b]) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  function drawCellsFast(x0, y0, x1, y1, s, highlightColor, hl) {
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    if (!fastCv || fastCv.width < bw || fastCv.height < bh) {
+      fastCv = document.createElement('canvas');
+      fastCv.width = Math.max(bw, img.w); fastCv.height = Math.max(bh, img.h);
+      fastCtx = fastCv.getContext('2d');
+    }
+    if (!img.u32) img.u32 = { pal: img.palette.map((h) => rgba32(Gen.hexToRgb(h))), faded: img.fadedRgb.map(rgba32) };
+    const pal = img.u32.pal, fad = img.u32.faded, hot = hl ? rgba32(hl.blend) : 0;
+    const data = fastCtx.createImageData(bw, bh);
+    const out = new Uint32Array(data.data.buffer);
+    for (let y = 0; y < bh; y++) {
+      const row = (y0 + y) * img.w + x0;
+      for (let x = 0; x < bw; x++) {
+        const i = row + x, c = img.cells[i];
+        if (c < 0) continue;
+        out[y * bw + x] = fill[i] === c ? pal[c] : c === highlightColor ? hot : fad[c];
+      }
+    }
+    fastCtx.putImageData(data, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(fastCv, 0, 0, bw, bh, cam.ox + x0 * s, cam.oy + y0 * s, bw * s, bh * s);
+    ctx.imageSmoothingEnabled = true;
+  }
+
   // Couleurs des cases à colorier : version pâle de la vraie couleur, qui pulse doucement.
   function highlightStyle(c, now) {
     const [r, g, b] = Gen.hexToRgb(img.palette[c]);
@@ -820,7 +850,10 @@ const Game = (() => {
     const mix = (k) => `rgb(${base[0] + (r - base[0]) * k | 0},${base[1] + (g - base[1]) * k | 0},${base[2] + (b - base[2]) * k | 0})`;
     const k = light ? 0.15 + 0.2 * pulse : 0.3 + 0.25 * pulse;
     const lum = (0.299 * (base[0] + (r - base[0]) * k) + 0.587 * (base[1] + (g - base[1]) * k) + 0.114 * (base[2] + (b - base[2]) * k)) / 255;
-    return { fill: mix(k), edge: light ? mix(0.05) : mix(0.85), text: lum > 0.62 ? '#2c2547' : '#ffffff' };
+    // « blend » : bord et centre réunis, pour les toutes petites cases (dessins énormes dézoomés).
+    const kb = ((light ? 0.05 : 0.85) + k) / 2;
+    const blend = [base[0] + (r - base[0]) * kb | 0, base[1] + (g - base[1]) * kb | 0, base[2] + (b - base[2]) * kb | 0];
+    return { fill: mix(k), edge: light ? mix(0.05) : mix(0.85), text: lum > 0.62 ? '#2c2547' : '#ffffff', blend };
   }
 
   // ----- Gestes (doigts, souris, molette) -----
@@ -1468,6 +1501,7 @@ function openImport() {
   $('file-input').value = '';
   $('file-label').hidden = false;
   $('import-preview').hidden = true;
+  $('import-info').hidden = true;
   $('import-ok').disabled = true;
   $('import').hidden = false;
 }
@@ -1496,8 +1530,11 @@ function updateImportPreview() {
   });
   importResult = Gen.build({}, res.w, res.h, res.palette, res.cells);
   const cv = $('import-preview');
-  drawPicture(cv, importResult, importResult.cells, Math.max(2, Math.floor(260 / Math.max(res.w, res.h))));
+  drawPicture(cv, importResult, importResult.cells, Math.max(1, Math.floor(520 / Math.max(res.w, res.h))));
   cv.hidden = false;
+  const cases = importResult.cells.reduce((s, c) => s + (c >= 0 ? 1 : 0), 0);
+  $('import-info').textContent = res.w + ' × ' + res.h + ' cases · ' + cases.toLocaleString('fr-CA') + ' à colorier · ' + importResult.palette.length + ' couleurs';
+  $('import-info').hidden = false;
   $('file-label').hidden = true;
   $('import-ok').disabled = false;
 }

@@ -17,7 +17,7 @@ Choisis un dessin, sélectionne une couleur numérotée et touche les cases port
 - **Profils** : « Qui joue ? » au démarrage, un avatar et un prénom par enfant ; chacun a sa progression, ses bonus et son album.
 - **Fin de dessin** : confettis, ralenti du coloriage, puis **le dessin prend vie** selon son thème (le T-rex piétine et rugit, le camion vrombit, le requin nage dans les bulles, les pierres scintillent…) ; téléchargement de l'image en PNG.
 - **Album d'autocollants** 📒 : chaque dessin terminé devient un autocollant, rangé par pages thématiques ; les dessins restants apparaissent en gris.
-- **Tes images** : transforme une image enregistrée sur la tablette en coloriage. Style « Dessin » (fond retiré, contour noir : idéal pour un dessin trouvé sur le web, pour usage privé) ou « Photo » (toute l'image), taille et nombre de couleurs au choix.
+- **Tes images** : transforme une image enregistrée sur la tablette en coloriage. Style « Dessin » (fond retiré, contour noir : idéal pour un dessin trouvé sur le web, pour usage privé) ou « Photo » (toute l'image), taille de 48 à 250 cases sur le grand côté (jusqu'à environ 60 000 cases) et de 8 à 48 couleurs ; l'aperçu affiche la taille de la grille, le nombre de cases et de couleurs. Les grandes grilles dézoomées sont dessinées d'un bloc (une image d'un pixel par case) pour rester fluides.
 - **Sauvegarde automatique** de la progression dans le navigateur (stockage protégé contre l'effacement automatique), sons synthétisés (désactivables), fonctionne **hors ligne** et s'installe comme une application (PWA).
 
 ## Qualité des images

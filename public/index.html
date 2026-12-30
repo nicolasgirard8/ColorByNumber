@@ -130,18 +130,19 @@
           <button data-v="dessin" class="on">Dessin</button><button data-v="photo">Photo</button>
         </div>
       </div>
-      <div class="field">
-        <span>Taille</span>
+      <div class="field wide">
+        <span>Taille (cases sur le grand côté)</span>
         <div class="seg" id="seg-size">
-          <button data-v="32">Petit</button><button data-v="48" class="on">Moyen</button><button data-v="64">Grand</button>
+          <button data-v="48">48</button><button data-v="80" class="on">80</button><button data-v="120">120</button><button data-v="180">180</button><button data-v="250">250</button>
         </div>
       </div>
-      <div class="field">
+      <div class="field wide">
         <span>Couleurs</span>
         <div class="seg" id="seg-colors">
-          <button data-v="6">6</button><button data-v="10" class="on">10</button><button data-v="16">16</button>
+          <button data-v="8">8</button><button data-v="16" class="on">16</button><button data-v="24">24</button><button data-v="36">36</button><button data-v="48">48</button>
         </div>
       </div>
+      <p class="import-info" id="import-info" hidden></p>
       <div class="sheet-actions">
         <button class="btn ghost" id="import-cancel">Annuler</button>
         <button class="btn" id="import-ok" disabled>Créer</button>

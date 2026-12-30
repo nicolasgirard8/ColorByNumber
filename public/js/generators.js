@@ -306,7 +306,8 @@ const Gen = (() => {
   // - les traits foncés sont prioritaires quand ils couvrent assez la case (contours continus) ;
   // - option : fond enlevé (couleur des bords), recadrage sur le sujet et contour ajouté.
   function convert(source, { size = 40, colors = 12, removeBg = false, outline = false, crop = true } = {}) {
-    const S = 6;
+    // Pixels de l'image de travail par case : moins pour les très grandes grilles (même finesse, calcul rapide).
+    const S = Math.max(3, Math.min(6, Math.floor(900 / size)));
     const sw = source.naturalWidth || source.width, sh = source.naturalHeight || source.height;
     // 1. Image de travail en haute définition (côté max = size × S).
     const scale0 = (size * S) / Math.max(sw, sh);
@@ -357,20 +358,27 @@ const Gen = (() => {
     const pad = outline ? 1 : 0;
     const cellW = bw / (w - 2 * pad), cellH = bh / (h - 2 * pad);
     // 4. Couleurs : k-moyennes sur un échantillon des pixels du sujet.
+    // Échantillon d'au plus ~30 000 pixels : assez pour 48 couleurs, et rapide sur tablette.
+    const step = Math.max(2, Math.ceil(Math.sqrt((bw * bh) / 30000)));
     const sample = [];
-    for (let y = y0; y <= y1; y += 2) for (let x = x0; x <= x1; x += 2) {
+    for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) {
       const i = y * W + x;
       if (alpha[i]) sample.push([data[i * 4], data[i * 4 + 1], data[i * 4 + 2]]);
     }
     if (!sample.length) return { w, h, palette: ['#ffffff'], cells: new Array(w * h).fill(0) };
     const { centers } = quantize(sample, colors, w * 31 + h);
     const lum = centers.map((c) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255);
+    // Couleur la plus proche, mémorisée par teinte (5 bits par canal) : beaucoup plus rapide.
+    const memo = new Int16Array(32768).fill(-1);
     const nearestC = (r, gg, b) => {
+      const key = ((r >> 3) << 10) | ((gg >> 3) << 5) | (b >> 3);
+      if (memo[key] >= 0) return memo[key];
       let best = 0, bd = Infinity;
       for (let j = 0; j < centers.length; j++) {
         const c = centers[j], d = 2 * (r - c[0]) ** 2 + 4 * (gg - c[1]) ** 2 + 3 * (b - c[2]) ** 2;
         if (d < bd) { bd = d; best = j; }
       }
+      memo[key] = best;
       return best;
     };
     // 5. Une case = la couleur majoritaire de son bloc, avec priorité aux traits foncés.
@@ -418,7 +426,8 @@ const Gen = (() => {
     for (let a = 0; a < centers.length; a++) for (let b = 0; b < a; b++) {
       if (target[b] !== b || target[a] !== a) continue;
       const d = Math.hypot(centers[a][0] - centers[b][0], centers[a][1] - centers[b][1], centers[a][2] - centers[b][2]);
-      if (d < 22) target[a] = b;
+      // Beaucoup de couleurs demandées : seules les teintes presque identiques sont réunies.
+      if (d < (colors > 24 ? 9 : colors > 16 ? 14 : 22)) target[a] = b;
     }
     cells = cells.map((v) => (v < 0 ? v : target[v]));
     const palette = centers.map((c) => hex(c[0], c[1], c[2]));
