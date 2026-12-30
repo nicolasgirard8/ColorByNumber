@@ -679,12 +679,15 @@ const Game = (() => {
   }
 
   // Double tap (option) : remplit les cases de même numéro qui se touchent (par un côté ou par un
-  // coin), à partir de la case tapée. La zone traverse aussi les cases déjà coloriées de ce numéro (la case du premier appui
-  // en fait partie). Contrairement au seau, c'est gratuit et illimité quand l'option est allumée.
+  // coin), à partir de la case tapée, si cette couleur est choisie en bas. La zone traverse aussi
+  // les cases déjà coloriées de ce numéro (la case du premier appui en fait partie).
+  // Contrairement au seau, c'est gratuit et illimité quand l'option est allumée.
   function fillZone(idx) {
     if (idx < 0 || finished) return;
     const target = img.cells[idx];
     if (target < 0) return;
+    // Le double tap ne marche que si la couleur de la case est déjà choisie en bas.
+    if (target !== selected) { Sound.wrong(); toast('Choisis d\'abord la couleur ' + (target + 1) + ' en bas'); return; }
     const w = img.w, h = img.h;
     const seen = new Uint8Array(img.cells.length);
     const stack = [idx];
@@ -714,7 +717,6 @@ const Game = (() => {
     const ord = Array.from(zone.keys()).sort((a, b) => d[a] - d[b]);
     Sound.splash();
     vibrate(30);
-    select(target);
     revealSequence(ord.map((k) => zone[k]));
   }
 
@@ -1248,14 +1250,17 @@ const Game = (() => {
           }
         };
         if (!settings.dbl || idx < 0) single();
-        else {
-          // Option double tap : la bonne couleur se pose tout de suite ; une mauvaise couleur
-          // ou un zoom attendent un instant, au cas où un deuxième appui suivrait.
-          const t = img.cells[idx];
-          const now = paintOk && (t === selected || t < 0 || fill[idx] === t);
-          if (now) single();
-          lastTap = { t: performance.now(), p: downPos, idx, timer: now ? 0 : setTimeout(() => { lastTap = null; single(); }, DBL_MS) };
-        }
+        else if (paintOk) {
+          // Option double tap : le premier appui se fait tout de suite, comme d'habitude
+          // (une mauvaise couleur ne pose rien). Un deuxième appui rapide remplit la zone,
+          // seulement si la case a la couleur choisie en bas.
+          single();
+          lastTap = { t: performance.now(), p: downPos, idx, timer: 0 };
+        } else if (img.cells[idx] === selected && fill[idx] !== selected) {
+          // Dessin trop petit pour colorier : le zoom attend un instant, au cas où le
+          // deuxième appui d'un double tap suivrait sur une case de la couleur choisie.
+          lastTap = { t: performance.now(), p: downPos, idx, timer: setTimeout(() => { lastTap = null; single(); }, DBL_MS) };
+        } else single();
       }
     }
     if (mode === 'tool' && e.type === 'pointerup') applyTool(cellAt(p.x, p.y));
