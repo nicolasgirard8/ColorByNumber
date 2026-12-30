@@ -537,7 +537,8 @@ button {
   padding: 8px;
 }
 .file-drop input { display: none; }
-#import-preview { width: 100%; max-width: 260px; image-rendering: pixelated; border-radius: 10px; }
+#import-preview { width: 100%; max-width: 300px; image-rendering: pixelated; border-radius: 10px; transition: opacity .2s; }
+#import-preview.busy { opacity: .45; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; font-weight: 500; }
 .seg { display: flex; background: #efeaff; border-radius: 999px; padding: 4px; }
 .seg button { padding: 7px 14px; border-radius: 999px; font-weight: 500; }

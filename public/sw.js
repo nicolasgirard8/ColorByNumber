@@ -1,5 +1,5 @@
 // Cache hors ligne : l'application fonctionne sans connexion après la première visite.
-const CACHE = 'coloriage-v27';
+const CACHE = 'coloriage-v28';
 const FILES = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const FILES = [
   'js/generators.js',
   'js/sprites.js',
   'js/audio.js',
+  'js/photo-engine.js',
   'js/app.js',
   'manifest.webmanifest',
   'icons/icon.svg',

@@ -16,7 +16,7 @@ Pick a color, tap the squares with the same number, and watch the picture appear
 🪣 Paint bucket and color bomb to fill faster
 📒 Sticker album: every finished picture joins the collection
 👨‍👩‍👦 A profile for each child with their own progress
-📷 Turn a photo into a coloring page
+📷 Turn a photo into a coloring page, up to 250,000 cells and 96 colors
 
 No ads, no in-app purchases, no internet, no data collection.
 Everything stays on the device.
