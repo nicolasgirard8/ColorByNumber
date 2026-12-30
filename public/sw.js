@@ -1,5 +1,5 @@
 // Cache hors ligne : l'application fonctionne sans connexion après la première visite.
-const CACHE = 'coloriage-v33';
+const CACHE = 'coloriage-v34';
 const FILES = [
   './',
   'index.html',
