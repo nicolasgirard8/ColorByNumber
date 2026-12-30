@@ -111,7 +111,8 @@ const rgba32 = ([r, g, b]) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
 // Chaque enfant a son profil : sa progression, ses bonus et son album sont séparés.
 const AVATARS = ['🦖', '🚒', '🚀', '🦈', '🐉', '🦄', '🐱', '🐶', '🦁', '🐼', '⚽', '🌈', '🤖', '🦋', '🐸', '👑'];
 const AVATAR_COLORS = ['#ff8fb8', '#ffd93b', '#7ed8b8', '#8fd0f8', '#c9a6f5', '#ffb38a'];
-const SETTINGS_DEFAULT = { sound: true, bomb: START_TOOLS, bucket: START_TOOLS, tips: 0 };
+// dbl : option « double tap = toute la couleur » (éteinte au départ).
+const SETTINGS_DEFAULT = { sound: true, bomb: START_TOOLS, bucket: START_TOOLS, tips: 0, dbl: false };
 
 const settings = { ...SETTINGS_DEFAULT };
 let profiles = store.get('profiles', []);
@@ -416,6 +417,7 @@ const Game = (() => {
   const PAINT_MIN_TOUCH = 15;
   const PAINT_MIN_MOUSE = 6;
   const HOLD_MS = 300;     // durée d'appui avant de pouvoir colorier en glissant
+  const DBL_MS = 320;      // délai maximum entre les deux appuis d'un double tap
 
   function open(image) {
     img = image;
@@ -438,6 +440,8 @@ const Game = (() => {
     selected = Math.max(0, remaining.findIndex((r) => r > 0));
     tool = 'brush';
     showScreen('game');
+    $('dbl-toggle').classList.toggle('on', !!settings.dbl);
+    $('dbl-toggle').setAttribute('aria-pressed', settings.dbl ? 'true' : 'false');
     buildPalette();
     resize();
     fit(false);
@@ -453,6 +457,7 @@ const Game = (() => {
   function close() {
     saveNow();
     $('last-banner').hidden = true;
+    if (lastTap) { clearTimeout(lastTap.timer); lastTap = null; }
     img = null;
     goHome();
   }
@@ -671,6 +676,34 @@ const Game = (() => {
     select(target);
     revealSequence(zone);
     return true;
+  }
+
+  // Double tap (option) : remplit toutes les cases du dessin qui ont le même numéro.
+  function fillAll(idx) {
+    if (idx < 0 || finished) return;
+    const target = img.cells[idx];
+    if (target < 0) return;
+    if (remaining[target] === 0) { toast('Cette couleur est déjà finie !'); return; }
+    const list = [];
+    for (let i = 0; i < img.cells.length; i++) if (img.cells[i] === target && fill[i] !== target) list.push(i);
+    // Vague depuis la case touchée (distances calculées une seule fois : rapide même à 250 000 cases).
+    const ox = idx % img.w, oy = Math.floor(idx / img.w);
+    const d = new Float64Array(list.length);
+    for (let k = 0; k < list.length; k++) { const i = list[k]; d[k] = (i % img.w - ox) ** 2 + (Math.floor(i / img.w) - oy) ** 2; }
+    const ord = Array.from(list.keys()).sort((a, b) => d[a] - d[b]);
+    Sound.splash();
+    vibrate(30);
+    select(target);
+    revealSequence(ord.map((k) => list[k]));
+  }
+
+  function setDbl(on) {
+    settings.dbl = on;
+    saveSettings();
+    lastTap = null;
+    $('dbl-toggle').classList.toggle('on', on);
+    $('dbl-toggle').setAttribute('aria-pressed', on ? 'true' : 'false');
+    toast(on ? '👆👆 Double tap activé : touche 2 fois une case pour remplir toute sa couleur' : 'Double tap désactivé', 2600);
   }
 
   // Colorie une liste de cases avec une petite animation.
@@ -1063,6 +1096,7 @@ const Game = (() => {
   let pinch = null;
   let pendingTimer = 0;
   let pendingIsMouse = false;
+  let lastTap = null;      // premier appui d'un double tap possible (option)
   let brush = null;        // position du doigt quand le coloriage en glissant est actif
   let lastPan = null;
 
@@ -1113,6 +1147,14 @@ const Game = (() => {
     if (isMouse && e.button !== 0) { mode = 'pan'; return; }
     if (finished) { mode = 'pan'; return; }
     if (tool !== 'brush') { mode = 'tool'; return; }
+    // Deuxième appui d'un double tap, près du premier : on attend de lever le doigt.
+    if (settings.dbl && lastTap && performance.now() - lastTap.t < DBL_MS &&
+        Math.hypot(p.x - lastTap.p.x, p.y - lastTap.p.y) < (isMouse ? 12 : 30)) {
+      clearTimeout(lastTap.timer);
+      mode = 'dbl';
+      pendingIsMouse = isMouse;
+      return;
+    }
     mode = 'pending';
     pendingIsMouse = isMouse;
     if (!canPaint(isMouse)) return;
@@ -1143,7 +1185,7 @@ const Game = (() => {
       return;
     }
     const moved = downPos ? Math.hypot(p.x - downPos.x, p.y - downPos.y) : 0;
-    if ((mode === 'pending' || mode === 'tool') && moved > (pendingIsMouse ? 4 : 8)) {
+    if ((mode === 'pending' || mode === 'tool' || mode === 'dbl') && moved > (pendingIsMouse ? 4 : 8)) {
       clearTimeout(pendingTimer);
       mode = 'pan';
     }
@@ -1167,14 +1209,31 @@ const Game = (() => {
     if (!pointers.has(e.pointerId)) return;
     const p = local(e);
     pointers.delete(e.pointerId);
-    if (mode === 'pending') {
+    if (mode === 'dbl') {
+      if (e.type === 'pointerup') fillAll(lastTap.idx);
+      lastTap = null;
+    } else if (mode === 'pending') {
       clearTimeout(pendingTimer);
       if (e.type === 'pointerup') {
-        if (canPaint(pendingIsMouse)) paint(cellAt(downPos.x, downPos.y), selected);
+        const idx = cellAt(downPos.x, downPos.y);
+        const paintOk = canPaint(pendingIsMouse);
+        const single = () => {
+          if (!img) return;
+          if (paintOk) paint(idx, selected);
+          else {
+            // Dessin trop petit : un appui zoome vers l'endroit touché.
+            const target = Math.max(PAINT_MIN_TOUCH * 1.6, fitScale * 2.2);
+            zoomAt(target / cam.scale, p.x, p.y, true);
+          }
+        };
+        if (!settings.dbl || idx < 0) single();
         else {
-          // Dessin trop petit : un appui zoome vers l'endroit touché.
-          const target = Math.max(PAINT_MIN_TOUCH * 1.6, fitScale * 2.2);
-          zoomAt(target / cam.scale, p.x, p.y, true);
+          // Option double tap : la bonne couleur se pose tout de suite ; une mauvaise couleur
+          // ou un zoom attendent un instant, au cas où un deuxième appui suivrait.
+          const t = img.cells[idx];
+          const now = paintOk && (t === selected || t < 0 || fill[idx] === t);
+          if (now) single();
+          lastTap = { t: performance.now(), p: downPos, idx, timer: now ? 0 : setTimeout(() => { lastTap = null; single(); }, DBL_MS) };
         }
       }
     }
@@ -1226,6 +1285,7 @@ const Game = (() => {
   $('tool-bomb').onclick = () => toggleTool('bomb');
   $('tool-bucket').onclick = () => toggleTool('bucket');
   $('last-banner').onclick = () => hint();
+  $('dbl-toggle').onclick = () => { Sound.tap(); setDbl(!settings.dbl); };
   $('zoom-in').onclick = () => zoomAt(1.5, W / 2, H / 2, true);
   $('zoom-out').onclick = () => zoomAt(1 / 1.5, W / 2, H / 2, true);
   $('zoom-fit').onclick = () => fit(true);
@@ -1239,6 +1299,7 @@ const Game = (() => {
       { label: settings.sound ? '🔇 Couper le son' : '🔊 Activer le son', cls: 'ghost', action: () => {
         settings.sound = !settings.sound; Sound.enabled = settings.sound; saveSettings();
       } },
+      { label: settings.dbl ? '👆👆 Désactiver le double tap' : '👆👆 Double tap : toute la couleur', cls: 'ghost', action: () => setDbl(!settings.dbl) },
     ];
     if (img.custom) {
       buttons.push({ label: '🗑 Supprimer la photo', cls: 'danger', action: () => dialog('Supprimer cette photo ?', '', [
