@@ -678,23 +678,37 @@ const Game = (() => {
     return true;
   }
 
-  // Double tap (option) : remplit toutes les cases du dessin qui ont le même numéro.
-  function fillAll(idx) {
+  // Double tap (option) : remplit les cases de même numéro qui se touchent, à partir de la case
+  // tapée. La zone traverse aussi les cases déjà coloriées de ce numéro (la case du premier appui
+  // en fait partie). Contrairement au seau, c'est gratuit et illimité quand l'option est allumée.
+  function fillZone(idx) {
     if (idx < 0 || finished) return;
     const target = img.cells[idx];
     if (target < 0) return;
-    if (remaining[target] === 0) { toast('Cette couleur est déjà finie !'); return; }
-    const list = [];
-    for (let i = 0; i < img.cells.length; i++) if (img.cells[i] === target && fill[i] !== target) list.push(i);
-    // Vague depuis la case touchée (distances calculées une seule fois : rapide même à 250 000 cases).
-    const ox = idx % img.w, oy = Math.floor(idx / img.w);
-    const d = new Float64Array(list.length);
-    for (let k = 0; k < list.length; k++) { const i = list[k]; d[k] = (i % img.w - ox) ** 2 + (Math.floor(i / img.w) - oy) ** 2; }
-    const ord = Array.from(list.keys()).sort((a, b) => d[a] - d[b]);
+    const w = img.w, h = img.h;
+    const seen = new Uint8Array(img.cells.length);
+    const stack = [idx];
+    const zone = [];
+    seen[idx] = 1;
+    while (stack.length) {
+      const i = stack.pop();
+      if (fill[i] !== target) zone.push(i);
+      const x = i % w;
+      if (x > 0 && !seen[i - 1] && img.cells[i - 1] === target) { seen[i - 1] = 1; stack.push(i - 1); }
+      if (x < w - 1 && !seen[i + 1] && img.cells[i + 1] === target) { seen[i + 1] = 1; stack.push(i + 1); }
+      if (i >= w && !seen[i - w] && img.cells[i - w] === target) { seen[i - w] = 1; stack.push(i - w); }
+      if (i < w * (h - 1) && !seen[i + w] && img.cells[i + w] === target) { seen[i + w] = 1; stack.push(i + w); }
+    }
+    if (!zone.length) { toast('Cette zone est déjà coloriée !'); return; }
+    // Vague depuis la case touchée.
+    const ox = idx % w, oy = Math.floor(idx / w);
+    const d = new Float64Array(zone.length);
+    for (let k = 0; k < zone.length; k++) { const i = zone[k]; d[k] = (i % w - ox) ** 2 + (Math.floor(i / w) - oy) ** 2; }
+    const ord = Array.from(zone.keys()).sort((a, b) => d[a] - d[b]);
     Sound.splash();
     vibrate(30);
     select(target);
-    revealSequence(ord.map((k) => list[k]));
+    revealSequence(ord.map((k) => zone[k]));
   }
 
   function setDbl(on) {
@@ -703,7 +717,7 @@ const Game = (() => {
     lastTap = null;
     $('dbl-toggle').classList.toggle('on', on);
     $('dbl-toggle').setAttribute('aria-pressed', on ? 'true' : 'false');
-    toast(on ? '👆👆 Double tap activé : touche 2 fois une case pour remplir toute sa couleur' : 'Double tap désactivé', 2600);
+    toast(on ? '👆👆 Double tap activé : touche 2 fois une case pour remplir sa zone' : 'Double tap désactivé', 2600);
   }
 
   // Colorie une liste de cases avec une petite animation.
@@ -1210,7 +1224,7 @@ const Game = (() => {
     const p = local(e);
     pointers.delete(e.pointerId);
     if (mode === 'dbl') {
-      if (e.type === 'pointerup') fillAll(lastTap.idx);
+      if (e.type === 'pointerup') fillZone(lastTap.idx);
       lastTap = null;
     } else if (mode === 'pending') {
       clearTimeout(pendingTimer);
@@ -1299,7 +1313,7 @@ const Game = (() => {
       { label: settings.sound ? '🔇 Couper le son' : '🔊 Activer le son', cls: 'ghost', action: () => {
         settings.sound = !settings.sound; Sound.enabled = settings.sound; saveSettings();
       } },
-      { label: settings.dbl ? '👆👆 Désactiver le double tap' : '👆👆 Double tap : toute la couleur', cls: 'ghost', action: () => setDbl(!settings.dbl) },
+      { label: settings.dbl ? '👆👆 Désactiver le double tap' : '👆👆 Double tap : remplir la zone', cls: 'ghost', action: () => setDbl(!settings.dbl) },
     ];
     if (img.custom) {
       buttons.push({ label: '🗑 Supprimer la photo', cls: 'danger', action: () => dialog('Supprimer cette photo ?', '', [
