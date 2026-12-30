@@ -117,14 +117,58 @@
     for (let k = 0; k < 32768; k++) if (count[k]) bins.push(k);
     const nb = bins.length;
     if (!nb) return { w, h, palette: ['#ffffff'], cells: new Int16Array(w * h).fill(-1) };
+    const binIdx = new Int32Array(32768).fill(-1);
+    bins.forEach((k, j) => { binIdx[k] = j; });
     const bL = new Float64Array(nb), bA = new Float64Array(nb), bB = new Float64Array(nb), bWt = new Float64Array(nb);
     bins.forEach((k, j) => {
       const c = count[k];
       const [L, A, B] = oklab(Math.round(sum[k * 3] / c), Math.round(sum[k * 3 + 1] / c), Math.round(sum[k * 3 + 2] / c));
       bL[j] = L; bA[j] = A; bB[j] = B;
-      // Poids un peu atténué : les petits détails colorés (yeux, ballon) gardent leur couleur
-      // au lieu d'être noyés par les grandes surfaces (ciel, mur).
-      bWt[j] = Math.pow(c, 0.75);
+    });
+
+    // Espace de travail « éclairci » : les images sombres (scène de nuit, fond bleu nuit)
+    // gardent des nuances dans leurs ombres au lieu de tout fondre en une seule couleur.
+    // On étire la clarté entre les 2 % les plus sombres et les 2 % les plus clairs, puis on
+    // relève les tons foncés pour que la clarté médiane tombe au milieu. Les couleurs
+    // affichées restent celles de la vraie image.
+    // La teinte compte double face à la clarté : un citron reste jaune et un bâton doré reste
+    // doré au lieu de se fondre dans un beige voisin de même clarté.
+    const CW = 2;
+    {
+      const order = bins.map((_, j) => j).sort((a, b) => bL[a] - bL[b]);
+      let tot = 0;
+      for (let j = 0; j < nb; j++) tot += count[bins[j]];
+      const pct = (q) => { let acc = 0; for (const j of order) { acc += count[bins[j]]; if (acc >= q * tot) return bL[j]; } return bL[order[nb - 1]]; };
+      const lo = pct(0.02), hi = Math.max(pct(0.98), lo + 0.15), mid = pct(0.5);
+      const midN = Math.max(0.02, Math.min(0.98, (mid - lo) / (hi - lo)));
+      const gamma = Math.max(0.45, Math.min(1, Math.log(0.5) / Math.log(midN)));
+      for (let j = 0; j < nb; j++) {
+        const n = Math.max(0, Math.min(1, (bL[j] - lo) / (hi - lo)));
+        const t = Math.pow(n, gamma);
+        // Les couleurs suivent la clarté : une ombre bleutée reste distincte d'une ombre grise.
+        const cs = Math.min(4, (t + 0.06) / (n + 0.06) / (hi - lo));
+        bL[j] = t; bA[j] *= cs * CW; bB[j] *= cs * CW;
+      }
+    }
+
+    // Poids de chaque teinte : sa quantité, fortement atténuée, multipliée par le détail
+    // (contraste local) des endroits où elle se trouve. Un visage, des mains ou des plis
+    // reçoivent ainsi plus de couleurs qu'un grand fond uni (ciel, mur, nuit).
+    const detail = new Float64Array(32768);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const i = y * W + x;
+      if (!alpha[i]) continue;
+      const j = binIdx[key[i]];
+      const r = x < x1 && alpha[i + 1] ? binIdx[key[i + 1]] : j;
+      const d = y < y1 && alpha[i + W] ? binIdx[key[i + W]] : j;
+      detail[key[i]] += Math.abs(bL[j] - bL[r]) + Math.abs(bL[j] - bL[d]);
+    }
+    let meanDetail = 0, tot = 0;
+    bins.forEach((k) => { meanDetail += detail[k]; tot += count[k]; });
+    meanDetail = meanDetail / tot || 1;
+    bins.forEach((k, j) => {
+      const sal = Math.min(4, detail[k] / count[k] / meanDetail);
+      bWt[j] = Math.pow(count[k], 0.6) * (0.65 + 0.35 * sal);
     });
 
     // 5. Palette : k-moyennes pondérées dans OKLab, départ k-means++.
@@ -183,6 +227,7 @@
     // 6. Une case = la couleur la plus présente dans son bloc de pixels.
     //    Dessins : les traits foncés passent en priorité pour garder des contours continus.
     let cells = new Int16Array(w * h).fill(-1);
+    const cellRGB = new Float32Array(w * h * 3);
     const tally = new Float64Array(nK);
     const touched = new Int16Array(nK);
     for (let cy = pad; cy < h - pad; cy++) {
@@ -191,7 +236,7 @@
       for (let cx = pad; cx < w - pad; cx++) {
         const ax = x0 + (cx - pad) * cellW;
         const xa = Math.floor(ax), xb = Math.min(x1 + 1, Math.max(xa + 1, Math.ceil(ax + cellW)));
-        let nt = 0, opaque = 0, total = 0;
+        let nt = 0, opaque = 0, total = 0, mL = 0, mA = 0, mB = 0, sr = 0, sg = 0, sb = 0;
         for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) {
           total++;
           const i = y * W + x;
@@ -200,8 +245,23 @@
           const c = binLabel[key[i]];
           if (!tally[c]) touched[nt++] = c;
           tally[c]++;
+          const j = binIdx[key[i]];
+          mL += bL[j]; mA += bA[j]; mB += bB[j];
+          sr += data[i * 4]; sg += data[i * 4 + 1]; sb += data[i * 4 + 2];
         }
-        if (total && opaque * 2 >= total) {
+        const ci = cy * w + cx;
+        cellRGB[ci * 3] = sr / (opaque || 1); cellRGB[ci * 3 + 1] = sg / (opaque || 1); cellRGB[ci * 3 + 2] = sb / (opaque || 1);
+        if (total && opaque * 2 >= total && !drawing) {
+          // Photo : la couleur moyenne de la case (dans l'espace de travail), la plus proche
+          // de la palette. Les dégradés et les petits reflets gardent leur juste nuance.
+          mL /= opaque; mA /= opaque; mB /= opaque;
+          let best = 0, bd = Infinity;
+          for (let c = 0; c < nK; c++) {
+            const dl = mL - cL[c], da = mA - cA[c], db = mB - cB[c], d = dl * dl + da * da + db * db;
+            if (d < bd) { bd = d; best = c; }
+          }
+          cells[cy * w + cx] = best;
+        } else if (total && opaque * 2 >= total) {
           let best = touched[0], ink = -1;
           for (let t = 0; t < nt; t++) {
             const c = touched[t];
@@ -217,20 +277,33 @@
     // 7. Nettoyage : les toutes petites taches rejoignent la couleur voisine la plus présente.
     //    Plus la grille est grande, plus une tache de 2-3 cases est minuscule et pénible à trouver.
     const minArea = size <= 80 ? 2 : size <= 200 ? 3 : 4;
-    cleanSpecks(cells, w, h, minArea, drawing ? lum : null);
+    // Photo : une tache bien différente de ses voisines (un œil, un reflet) est un détail, on la garde.
+    const close = (a, b) => Math.hypot(cL[a] - cL[b], cA[a] - cA[b], cB[a] - cB[b]) < 0.14;
+    cleanSpecks(cells, w, h, minArea, drawing ? lum : null, drawing ? null : close);
 
     // 8. Couleurs presque identiques réunies, couleurs inutilisées retirées.
     const used = new Float64Array(nK);
     for (let i = 0; i < cells.length; i++) if (cells[i] >= 0) used[cells[i]]++;
+    if (!drawing) {
+      // Photo : chaque couleur de la palette = la moyenne exacte des cases qui la portent,
+      // pour coller au plus près de la vraie image.
+      const acc = new Float64Array(nK * 3);
+      for (let i = 0; i < cells.length; i++) {
+        const c = cells[i];
+        if (c < 0) continue;
+        acc[c * 3] += cellRGB[i * 3]; acc[c * 3 + 1] += cellRGB[i * 3 + 1]; acc[c * 3 + 2] += cellRGB[i * 3 + 2];
+      }
+      for (let c = 0; c < nK; c++) if (used[c]) rgb[c] = [acc[c * 3] / used[c], acc[c * 3 + 1] / used[c], acc[c * 3 + 2] / used[c]];
+    }
     const labs = rgb.map(([r, g, b]) => oklab(Math.round(r), Math.round(g), Math.round(b)));
     const target = rgb.map((_, c) => c);
-    const thr = colors >= 36 ? 0.018 : colors >= 20 ? 0.03 : 0.045;
+    const thr = 0.02;
     const byUse = rgb.map((_, c) => c).filter((c) => used[c]).sort((a, b) => used[b] - used[a]);
     for (let a = 0; a < byUse.length; a++) for (let b = 0; b < a; b++) {
       const ca = byUse[a], cb = byUse[b];
       if (target[cb] !== cb || target[ca] !== ca) continue;
-      const [l1, a1, b1] = labs[ca], [l2, a2, b2] = labs[cb];
-      if (Math.hypot(l1 - l2, a1 - a2, b1 - b2) < thr) target[ca] = cb;
+      // Comparées dans l'espace de travail : deux ombres proches mais distinctes restent séparées.
+      if (Math.hypot(cL[ca] - cL[cb], cA[ca] - cA[cb], cB[ca] - cB[cb]) < thr) target[ca] = cb;
     }
 
     // 9. Ordre de la palette : les gris du foncé au clair, puis les couleurs comme un arc-en-ciel.
@@ -281,7 +354,7 @@
 
   // Zones reliées (4 voisins) de moins de `minArea` cases : fusionnées avec le voisin le plus présent.
   // `lum` (style Dessin) : les traits foncés ne sont jamais avalés.
-  function cleanSpecks(cells, w, h, minArea, lum) {
+  function cleanSpecks(cells, w, h, minArea, lum, close) {
     const n = w * h;
     const comp = new Int32Array(n);
     const queue = new Int32Array(n);
@@ -316,7 +389,7 @@
         }
         let best = -1, bv = 0;
         votes.forEach((v, k) => { if (v > bv) { bv = v; best = k; } });
-        if (best < 0) continue;
+        if (best < 0 || (close && !close(c, best))) continue;
         for (let q = 0; q < qt; q++) cells[queue[q]] = best;
         changed++;
       }
