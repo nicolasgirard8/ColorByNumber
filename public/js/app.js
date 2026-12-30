@@ -678,8 +678,8 @@ const Game = (() => {
     return true;
   }
 
-  // Double tap (option) : remplit les cases de même numéro qui se touchent, à partir de la case
-  // tapée. La zone traverse aussi les cases déjà coloriées de ce numéro (la case du premier appui
+  // Double tap (option) : remplit les cases de même numéro qui se touchent (par un côté ou par un
+  // coin), à partir de la case tapée. La zone traverse aussi les cases déjà coloriées de ce numéro (la case du premier appui
   // en fait partie). Contrairement au seau, c'est gratuit et illimité quand l'option est allumée.
   function fillZone(idx) {
     if (idx < 0 || finished) return;
@@ -693,11 +693,18 @@ const Game = (() => {
     while (stack.length) {
       const i = stack.pop();
       if (fill[i] !== target) zone.push(i);
-      const x = i % w;
-      if (x > 0 && !seen[i - 1] && img.cells[i - 1] === target) { seen[i - 1] = 1; stack.push(i - 1); }
-      if (x < w - 1 && !seen[i + 1] && img.cells[i + 1] === target) { seen[i + 1] = 1; stack.push(i + 1); }
-      if (i >= w && !seen[i - w] && img.cells[i - w] === target) { seen[i - w] = 1; stack.push(i - w); }
-      if (i < w * (h - 1) && !seen[i + w] && img.cells[i + w] === target) { seen[i + w] = 1; stack.push(i + w); }
+      // Les 8 voisines : côtés et coins (une case qui touche par un coin fait partie de la zone).
+      const x = i % w, y = (i - x) / w;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= h) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          if ((dx === 0 && dy === 0) || nx < 0 || nx >= w) continue;
+          const j = ny * w + nx;
+          if (!seen[j] && img.cells[j] === target) { seen[j] = 1; stack.push(j); }
+        }
+      }
     }
     if (!zone.length) { toast('Cette zone est déjà coloriée !'); return; }
     // Vague depuis la case touchée.
