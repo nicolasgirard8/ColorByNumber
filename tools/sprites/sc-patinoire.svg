@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-patinoire" data-name="Hockey sur l'étang gelé" data-cat="hockey" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#2b3a7a" stroke="none"/>
+  <rect x="0" y="80" width="300" height="80" fill="#3d4f9a" stroke="none"/>
+  <path d="M0 60 C60 40 100 80 160 56 C210 36 250 70 300 50 L300 76 C250 96 210 62 160 82 C100 106 60 66 0 86 Z" fill="#5fe0b0"/>
+  <path d="M0 100 C70 84 120 112 180 94 C230 80 270 104 300 96 L300 112 C270 120 230 98 180 112 C120 128 70 100 0 116 Z" fill="#a98cf0"/>
+  <circle cx="250" cy="30" r="16" fill="#fff6c8"/>
+  <path d="M0 160 C50 140 100 150 150 158 C200 144 250 140 300 152 L300 300 L0 300 Z" fill="#ffffff"/>
+  <!-- glace -->
+  <ellipse cx="150" cy="248" rx="160" ry="54" fill="#bfe8ff"/>
+  <path d="M30 236 L70 228 M210 266 L260 254 M120 280 L170 284" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- filet -->
+  <path d="M220 214 L220 186 L270 186 L270 214" fill="none" stroke="#e8343a" stroke-width="6"/>
+  <path d="M226 190 L264 210 M226 210 L264 190 M245 188 L245 212" fill="none" stroke="#c8d0e0" stroke-width="3"/>
+  <!-- banc de neige -->
+  <path d="M-4 200 C10 186 40 190 50 202 C40 210 10 212 -4 210 Z" fill="#e4f2ff"/>
+  <rect x="148" y="254" width="12" height="6" rx="2" fill="#1b1b22"/>
+</g>
+<sprite src="parts/sapin-neige" x="8" y="108" width="50" height="84" line="1"/>
+<sprite src="parts/sapin-neige" x="50" y="120" width="40" height="68" line="1"/>
+<sprite src="parts/sapin-neige" x="250" y="104" width="52" height="88" line="1"/>
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#ffffff" stroke="none"><circle cx="30" cy="30" r="3"/><circle cx="80" cy="20" r="2.5"/><circle cx="130" cy="34" r="3"/><circle cx="190" cy="18" r="2.5"/><circle cx="110" cy="136" r="3"/><circle cx="200" cy="130" r="2.5"/></g>
+</g>
+<sprite src="hq-gardien-hockey" x="74" y="104" width="150" height="168" line="1"/>
+</svg>

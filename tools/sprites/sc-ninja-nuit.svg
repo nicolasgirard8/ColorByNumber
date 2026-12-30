@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-ninja-nuit" data-name="Le ninja sous la lune" data-cat="aventure" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#3a2a6a" stroke="none"/>
+  <rect x="0" y="100" width="300" height="100" fill="#5a3a84" stroke="none"/>
+  <circle cx="200" cy="90" r="64" fill="#ffe8a0"/>
+  <circle cx="180" cy="70" r="10" fill="#f0d488" stroke="none"/><circle cx="220" cy="110" r="8" fill="#f0d488" stroke="none"/><circle cx="226" cy="64" r="6" fill="#f0d488" stroke="none"/>
+  <g fill="#ffffff" stroke="none"><circle cx="30" cy="30" r="2.5"/><circle cx="80" cy="60" r="3"/><circle cx="120" cy="20" r="2.5"/><circle cx="280" cy="30" r="2.5"/><circle cx="40" cy="130" r="2.5"/></g>
+  <!-- pagode -->
+  <rect x="34" y="120" width="52" height="90" fill="#c84a3a"/>
+  <path d="M10 126 C30 118 90 118 110 126 L96 108 L24 108 Z" fill="#2a3a5a"/>
+  <path d="M18 170 C36 162 84 162 102 170 L90 154 L30 154 Z" fill="#2a3a5a"/>
+  <path d="M30 108 L60 80 L90 108 Z" fill="#2a3a5a"/>
+  <path d="M60 80 L60 64" fill="none" stroke-width="4"/>
+  <rect x="48" y="128" width="24" height="22" fill="#ffd060"/><rect x="48" y="176" width="24" height="22" fill="#ffd060"/>
+  <!-- toits -->
+  <path d="M-4 250 L-4 214 C40 200 120 200 170 214 L170 250 Z" fill="#4a5a8a"/>
+  <path d="M-4 222 C40 208 120 208 170 222 M-4 234 C40 220 120 220 170 234" fill="none" stroke-width="3"/>
+  <path d="M130 304 L130 230 C180 214 260 214 304 226 L304 304 Z" fill="#6a4a3a"/>
+  <path d="M130 244 C180 228 260 228 304 240 M130 262 C180 246 260 246 304 258 M130 280 C180 264 260 264 304 276" fill="none" stroke-width="3"/>
+  <rect x="-4" y="250" width="134" height="54" fill="#8a6a4a"/>
+  <rect x="20" y="262" width="30" height="30" fill="#ffd060"/><rect x="74" y="262" width="30" height="30" fill="#ffd060"/>
+  <path d="M35 262 L35 292 M20 277 L50 277 M89 262 L89 292 M74 277 L104 277" fill="none" stroke-width="3"/>
+  <!-- lanternes -->
+  <path d="M150 0 L150 26" fill="none" stroke-width="3"/>
+  <ellipse cx="150" cy="40" rx="12" ry="16" fill="#ff5a3a"/>
+  <path d="M140 30 L160 30 M140 50 L160 50" fill="none" stroke-width="3"/>
+  <path d="M276 0 L276 30" fill="none" stroke-width="3"/>
+  <ellipse cx="276" cy="44" rx="12" ry="16" fill="#ff5a3a"/>
+  <path d="M266 34 L286 34 M266 54 L286 54" fill="none" stroke-width="3"/>
+</g>
+<sprite src="hq-ninja" x="120" y="82" width="150" height="168" line="1"/>
+</svg>

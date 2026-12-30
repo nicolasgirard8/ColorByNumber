@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-banquise" data-name="Sur la banquise" data-cat="animaux" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#c8ecff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="60" fill="#a8e0ff" stroke="none"/>
+  <circle cx="60" cy="54" r="24" fill="#fff6b0"/>
+  <!-- icebergs -->
+  <path d="M160 160 L190 96 L210 116 L232 70 L270 160 Z" fill="#ffffff"/>
+  <path d="M232 70 L270 160 L240 160 C246 130 240 100 232 70 Z" fill="#cfe6fa" stroke="none"/>
+  <path d="M160 160 L190 96 L210 116 L232 70 L270 160 Z" fill="none"/>
+  <path d="M-4 160 L20 120 L44 160 Z" fill="#ffffff"/>
+  <!-- mer -->
+  <rect x="0" y="156" width="300" height="80" fill="#4ab0e8"/>
+  <path d="M20 180 C30 174 40 174 50 180 M110 196 C120 190 130 190 140 196 M230 186 C240 180 250 180 260 186 M60 216 C70 210 80 210 90 216" fill="none" stroke="#c8f0ff" stroke-width="4"/>
+  <!-- banquise -->
+  <path d="M-4 226 C40 214 110 218 160 228 C210 216 270 214 304 222 L304 304 L-4 304 Z" fill="#ffffff"/>
+  <path d="M-4 268 C60 258 140 262 304 260 L304 304 L-4 304 Z" fill="#dcefff" stroke="none"/>
+  <path d="M40 246 C60 242 80 244 96 248 M190 256 C210 252 240 252 260 256" fill="none" stroke="#b8d8f0" stroke-width="4"/>
+  <!-- igloo -->
+  <path d="M190 236 C190 176 290 176 290 236 Z" fill="#f4faff"/>
+  <path d="M262 186 C282 200 290 216 290 236 L266 236 C268 214 266 198 262 186 Z" fill="#d0e6f8" stroke="none"/>
+  <path d="M190 236 C190 176 290 176 290 236 Z" fill="none"/>
+  <path d="M194 214 L286 214 M200 196 L280 196 M222 236 L222 214 M262 236 L262 214 M210 214 L210 196 M240 214 L240 196 M270 214 L270 196 M240 196 L240 184" fill="none" stroke="#a8c8e8" stroke-width="3"/>
+  <path d="M220 236 C220 212 254 212 254 236 Z" fill="#3a5a8a"/>
+  <!-- poisson au sol -->
+  <path d="M40 280 C40 270 60 266 72 274 L84 266 L84 290 L72 282 C60 290 40 288 40 280 Z" fill="#8fa8d8"/>
+  <circle cx="50" cy="277" r="2.5" fill="#1b1b22" stroke="none"/>
+</g>
+<sprite src="parts/nuage" x="120" y="20" width="80" height="45" line="1"/>
+<sprite src="hq-pingouin" x="62" y="104" width="140" height="168" line="1"/>
+</svg>

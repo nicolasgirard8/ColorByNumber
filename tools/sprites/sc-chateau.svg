@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-chateau" data-name="Le château du dragon" data-cat="aventure" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#c8b0ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="60" fill="#a890f0" stroke="none"/>
+  <rect x="0" y="120" width="300" height="80" fill="#ffc8e0" stroke="none"/>
+  <!-- château -->
+  <rect x="150" y="96" width="120" height="120" fill="#d8d0e8"/>
+  <rect x="246" y="98" width="22" height="116" fill="#b8b0d0" stroke="none"/>
+  <rect x="150" y="96" width="120" height="120" fill="none"/>
+  <path d="M150 96 L150 84 L166 84 L166 96 M182 96 L182 84 L198 84 L198 96 M214 96 L214 84 L230 84 L230 96 M246 96 L246 84 L262 84 L262 96" fill="#d8d0e8"/>
+  <rect x="130" y="60" width="40" height="156" fill="#e4dcf2"/>
+  <path d="M124 62 L150 18 L176 62 Z" fill="#4a7af0"/>
+  <path d="M150 18 L150 2 M150 4 L168 10 L150 14" fill="#ff5050" stroke-width="3"/>
+  <rect x="250" y="72" width="36" height="144" fill="#e4dcf2"/>
+  <path d="M244 74 L268 34 L292 74 Z" fill="#4a7af0"/>
+  <path d="M190 216 L190 170 C190 150 230 150 230 170 L230 216 Z" fill="#8a5a3c"/>
+  <path d="M210 160 L210 216 M196 176 L224 176" fill="none" stroke-width="3"/>
+  <path d="M140 90 C140 80 160 80 160 90 L160 106 L140 106 Z M260 100 C260 90 276 90 276 100 L276 116 L260 116 Z" fill="#3a3060"/>
+  <!-- collines -->
+  <path d="M0 200 C60 180 120 190 170 210 C220 196 260 194 300 204 L300 300 L0 300 Z" fill="#7cd05a"/>
+  <path d="M0 256 C70 240 140 246 190 260 C240 248 280 248 300 254 L300 300 L0 300 Z" fill="#5ab048"/>
+  <path d="M160 300 C170 270 200 240 210 216 L230 216 C222 242 210 270 214 300 Z" fill="#e8d0a0"/>
+  <!-- étoiles -->
+  <path d="M30 30 L33 38 L41 38 L35 43 L37 51 L30 46 L23 51 L25 43 L19 38 L27 38 Z" fill="#fff07a" stroke-width="2.5"/>
+  <path d="M100 20 L102 26 L108 26 L103 30 L105 36 L100 32 L95 36 L97 30 L92 26 L98 26 Z" fill="#fff07a" stroke-width="2.5"/>
+</g>
+<sprite src="parts/nuage" x="200" y="10" width="76" height="42" line="1" recolor="#ffffff:#fff4fa,#d6e8ff:#f0d0f0"/>
+<sprite src="parts/arbre" x="250" y="196" width="56" height="70" line="1"/>
+<sprite src="parts/fleur" x="268" y="260" width="22" height="31" line="1"/>
+<sprite src="parts/fleur" x="130" y="266" width="20" height="28" line="1" recolor="#ff6f8e:#8fd0f8"/>
+<sprite src="hq-dragon" x="0" y="102" width="150" height="180" line="1"/>
+</svg>

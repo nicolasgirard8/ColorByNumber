@@ -417,7 +417,8 @@ function expand(svg, cell) {
     const sc = Math.min(w / vb[2], h / vb[3]);
     const id = 'u' + (++uid);
     let inner = expand(src.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''), cell / sc);
-    inner = shade(inner, cell / sc);
+    // Les dessins « data-noshade » gardent leurs ombres dessinées à la main.
+    if (!/^\s*<svg[^>]*data-noshade="1"/.test(src)) inner = shade(inner, cell / sc);
     inner = inner.replace(/stroke-width="([\d.]+)"/g, (_, v) => 'stroke-width="' + (+v * (+a.line || 0.85) / sc).toFixed(2) + '"');
     inner = inner.replace(/id="(\w+)"/g, 'id="$1' + id + '"').replace(/url\(#(\w+)\)/g, 'url(#$1' + id + ')').replace(/href="#(\w+)"/g, 'href="#$1' + id + '"');
     // fit="stretch" : le décor remplit tout le cadre, même s'il n'a pas les mêmes proportions.
@@ -476,10 +477,10 @@ function expand(svg, cell) {
     }
     const run = () => page.evaluate(([a, b, c]) => rasterize(a, b, c), [full, fill, o]);
     const r = await run().catch(async () => { await page.addScriptTag({ content: rasterize.toString() }); return run(); });
-    result.push({ id: attr('id'), name: attr('name'), cat: attr('cat'), colors: r.colors, rows: r.rows, src: f });
+    result.push({ id: attr('id'), name: attr('name'), cat: attr('cat'), colors: r.colors, rows: r.rows, src: f, svg: attr('raster', '') ? raw : svgScaled });
   }
   if (preview) {
-    const svgs = pick.map((f) => fs.readFileSync(path.join(DIR, f), 'utf8'));
+    const svgs = result.map((it) => it.svg);
     await page.evaluate(async ([items, svgs, cell]) => {
       const gap = 16, V = 300;
       const W = items.reduce((s, it) => s + Math.max(V, it.rows[0].length * cell) + gap, gap);
@@ -498,7 +499,7 @@ function expand(svg, cell) {
       }
       document.body.innerHTML = ''; document.body.style.margin = 0; document.body.appendChild(cv);
     }, [result, svgs, +(process.env.CELL || 9)]);
-    await page.setViewportSize({ width: 2400, height: 2000 });
+    await page.setViewportSize({ width: 9000, height: 1400 });
     await page.locator('#pv').screenshot({ path: preview });
   } else {
     // Les dessins préférés d'abord, puis par thème.
@@ -507,7 +508,7 @@ function expand(svg, cell) {
     const rank = (it) => (first.includes(it.id) ? first.indexOf(it.id) - 100 : cats.indexOf(it.cat));
     result.sort((a, b) => rank(a) - rank(b));
     const lines = result.map((it) => '  ' + JSON.stringify({ id: it.id, name: it.name, cat: it.cat, colors: it.colors, rows: it.rows }) + ',');
-    fs.writeFileSync(OUT, "// Dessins de la galerie : vectoriels (tools/sprites/hq-*.svg) ou images importées (ia-*.svg) puis convertis par tools/sprites/build.js.\n// Ne pas modifier à la main : relancer le script après avoir changé un SVG.\n'use strict';\n\nconst SPRITES = [\n" + lines.join('\n') + '\n];\n\nconst GAME_ART = SPRITES;\n');
+    fs.writeFileSync(OUT, "// Dessins de la galerie : vectoriels (tools/sprites/hq-*.svg), grandes scènes « défis » (sc-*.svg) ou images importées (ia-*.svg), convertis par tools/sprites/build.js.\n// Ne pas modifier à la main : relancer le script après avoir changé un SVG.\n'use strict';\n\nconst SPRITES = [\n" + lines.join('\n') + '\n];\n\nconst GAME_ART = SPRITES;\n');
   }
   console.log(result.map((it) => it.id + ' ' + it.rows[0].length + 'x' + it.rows.length + ' ' + Object.keys(it.colors).length + 'c').join('\n'));
   await browser.close();

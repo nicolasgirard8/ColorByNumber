@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-pompier-chat" data-name="Le pompier sauve le chaton" data-cat="vehicules" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b8e8ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="40" fill="#98dcff" stroke="none"/>
+  <circle cx="44" cy="40" r="20" fill="#ffe14d"/>
+  <!-- grand arbre -->
+  <path d="M206 300 L214 150 L190 120 L200 114 L220 136 L236 100 L248 106 L234 150 L242 300 Z" fill="#9a6a42"/>
+  <path d="M218 200 C222 220 222 240 218 260" fill="none" stroke-width="3"/>
+  <path d="M220 10 C252 10 268 26 266 44 C292 46 304 76 290 92 C300 112 280 130 260 122 C252 140 222 142 212 128 C196 140 168 136 166 118 C146 120 136 100 146 86 C132 70 146 44 168 46 C170 24 196 10 220 10 Z" fill="#5cbf4a"/>
+  <path d="M290 92 C300 112 280 130 260 122 C252 140 222 142 212 128 C196 140 168 136 166 118 C146 120 136 100 146 86 C170 104 196 100 216 110 C240 100 266 104 290 92 Z" fill="#3e9a3a" stroke="none"/>
+  <path d="M220 10 C252 10 268 26 266 44 C292 46 304 76 290 92 C300 112 280 130 260 122 C252 140 222 142 212 128 C196 140 168 136 166 118 C146 120 136 100 146 86 C132 70 146 44 168 46 C170 24 196 10 220 10 Z" fill="none"/>
+  <!-- branche et chaton -->
+  <path d="M160 140 L230 128 L230 140 L160 152 Z" fill="#9a6a42"/>
+  <!-- herbe -->
+  <path d="M-4 236 C60 222 120 228 170 238 C220 228 260 226 304 232 L304 304 L-4 304 Z" fill="#8ad05a"/>
+  <path d="M-4 276 C80 266 160 270 304 268 L304 304 L-4 304 Z" fill="#6cb84a" stroke="none"/>
+  <!-- échelle -->
+  <path d="M96 288 L172 134 L180 138 L104 292 Z" fill="#c8ccd8"/>
+  <path d="M116 294 L192 140 L200 144 L124 298 Z" fill="#c8ccd8"/>
+  <path d="M106 276 L120 282 M116 256 L130 262 M126 236 L140 242 M136 216 L150 222 M146 196 L160 202 M156 176 L170 182 M166 156 L180 162" fill="none" stroke-width="5"/>
+  <!-- maison -->
+  <rect x="-4" y="140" width="80" height="100" fill="#ffe0a8"/>
+  <path d="M-10 144 L36 104 L84 144 Z" fill="#c84a3a"/>
+  <rect x="16" y="166" width="26" height="26" fill="#8fd0f8"/><path d="M29 166 L29 192 M16 179 L42 179" fill="none" stroke-width="3"/>
+  <rect x="50" y="196" width="20" height="44" fill="#7a4a2a"/>
+</g>
+<sprite src="parts/fleur" x="250" y="250" width="26" height="36" line="1"/>
+<sprite src="parts/fleur" x="276" y="256" width="22" height="31" line="1" recolor="#ff6f8e:#ffe14d,#ffe14d:#ff8a3d"/>
+<sprite src="hq-chaton" x="160" y="70" width="76" height="86" line="1"/>
+<sprite src="hq-pompier" x="56" y="140" width="130" height="146" line="1"/>
+</svg>

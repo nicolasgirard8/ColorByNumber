@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-volcan" data-name="Le volcan des dinos" data-cat="dinos" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <!-- ciel en bandes -->
+  <rect x="0" y="0" width="300" height="300" fill="#ffb36b" stroke="none"/>
+  <rect x="0" y="0" width="300" height="60" fill="#ff8f6b" stroke="none"/>
+  <rect x="0" y="60" width="300" height="50" fill="#ffa070" stroke="none"/>
+  <circle cx="246" cy="58" r="26" fill="#fff3b0"/>
+  <path d="M18 70 C18 56 40 52 48 62 C54 50 78 52 78 66 C90 64 94 80 82 84 L24 84 C12 84 10 72 18 70 Z" fill="#ffe2d0"/>
+  <path d="M190 112 C190 102 206 98 212 106 C218 96 236 100 236 110 C246 110 248 122 238 124 L196 124 C186 124 184 114 190 112 Z" fill="#ffe2d0"/>
+  <!-- volcan -->
+  <path d="M40 200 L118 62 L150 62 L232 200 Z" fill="#8a5a44"/>
+  <path d="M134 62 L150 62 L232 200 L176 200 C170 160 150 110 134 62 Z" fill="#6e4434" stroke="none"/>
+  <path d="M118 62 C126 72 142 72 150 62" fill="#ff4a2e"/>
+  <path d="M120 66 C112 90 124 98 118 120 C130 110 128 92 134 72 Z" fill="#ff7a2e"/>
+  <path d="M146 66 C156 92 144 108 158 132 C162 108 158 92 152 70 Z" fill="#ff7a2e"/>
+  <!-- fumée -->
+  <path d="M120 54 C104 52 102 30 120 28 C122 12 146 10 150 24 C166 18 178 34 166 46 C170 58 150 62 144 54 C138 62 124 62 120 54 Z" fill="#cfc2c8"/>
+  <path d="M132 40 C130 32 142 28 146 34" fill="none" stroke-width="3"/>
+  <!-- collines -->
+  <path d="M0 196 C40 170 90 176 130 196 C180 172 250 170 300 190 L300 300 L0 300 Z" fill="#7cc44a"/>
+  <path d="M0 236 C60 216 120 222 170 240 C220 222 270 222 300 232 L300 300 L0 300 Z" fill="#5aa83a"/>
+  <!-- palmier gauche -->
+  <path d="M40 240 C44 210 42 180 34 156 L44 154 C52 180 54 212 52 240 Z" fill="#b5783c"/>
+  <path d="M36 168 L50 166 M38 186 L52 184 M40 206 L54 204 M42 224 L54 222" fill="none" stroke-width="3"/>
+  <path d="M38 156 C20 140 0 146 -4 160 C12 150 26 152 38 156 Z" fill="#3e9a3a"/>
+  <path d="M40 154 C30 132 8 126 0 134 C18 134 30 142 40 154 Z" fill="#4fb84a"/>
+  <path d="M42 154 C50 130 72 122 84 132 C66 132 52 140 42 154 Z" fill="#4fb84a"/>
+  <path d="M42 156 C62 144 84 150 88 166 C72 156 56 156 42 156 Z" fill="#3e9a3a"/>
+  <!-- palmier droit -->
+  <path d="M268 236 C264 206 266 180 274 156 L264 154 C256 180 254 208 256 236 Z" fill="#b5783c"/>
+  <path d="M258 170 L272 172 M256 190 L270 190 M256 210 L268 210" fill="none" stroke-width="3"/>
+  <path d="M268 156 C286 140 304 146 306 160 C292 150 280 152 268 156 Z" fill="#3e9a3a"/>
+  <path d="M266 154 C276 132 296 126 304 134 C288 134 276 142 266 154 Z" fill="#4fb84a"/>
+  <path d="M266 154 C256 130 234 122 222 132 C240 132 254 140 266 154 Z" fill="#4fb84a"/>
+  <path d="M264 156 C244 144 222 150 218 166 C234 156 250 156 264 156 Z" fill="#3e9a3a"/>
+  <!-- rochers et fleurs -->
+  <path d="M216 272 C214 254 236 248 248 258 C262 254 272 266 266 280 L218 282 Z" fill="#a9a2b8"/>
+  <path d="M234 262 C240 258 246 260 248 264" fill="none" stroke-width="3"/>
+  <circle cx="22" cy="270" r="7" fill="#ff6f8e"/><circle cx="22" cy="270" r="3" fill="#ffe14d" stroke="none"/>
+  <circle cx="282" cy="262" r="7" fill="#ffe14d"/><circle cx="282" cy="262" r="3" fill="#ff8a3d" stroke="none"/>
+  <circle cx="190" cy="286" r="6" fill="#8fd0f8"/><circle cx="190" cy="286" r="2.5" fill="#ffffff" stroke="none"/>
+  <path d="M70 288 L74 276 L78 288 M96 292 L100 280 L104 292 M160 266 L164 256 L168 266" fill="none" stroke="#2f7a2a" stroke-width="3"/>
+</g>
+<sprite src="hq-tricera" x="70" y="150" width="150" height="140" line="1"/>
+</svg>

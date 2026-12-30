@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-savane" data-name="La savane" data-cat="animaux" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#ffc870" stroke="none"/>
+  <rect x="0" y="0" width="300" height="50" fill="#ff9a6a" stroke="none"/>
+  <rect x="0" y="50" width="300" height="50" fill="#ffb06a" stroke="none"/>
+  <circle cx="150" cy="140" r="46" fill="#fff0a0"/>
+  <path d="M0 160 C60 150 100 154 150 160 C200 150 250 150 300 158 L300 300 L0 300 Z" fill="#e8b84a"/>
+  <path d="M0 210 C70 196 130 204 180 214 C230 204 270 202 300 208 L300 300 L0 300 Z" fill="#d49a36"/>
+  <!-- acacia -->
+  <path d="M232 200 L238 130 L222 112 L230 108 L242 122 L254 104 L262 108 L248 132 L246 200 Z" fill="#7a4a2a"/>
+  <path d="M190 108 C192 90 220 82 240 90 C258 78 292 84 300 100 C306 114 290 120 270 118 C250 124 210 124 196 118 C188 116 188 112 190 108 Z" fill="#6aa83a"/>
+  <path d="M196 116 C220 110 270 112 298 106 C296 116 284 120 270 118 C250 124 210 124 196 118 Z" fill="#4a8a2a" stroke="none"/>
+  <path d="M190 108 C192 90 220 82 240 90 C258 78 292 84 300 100 C306 114 290 120 270 118 C250 124 210 124 196 118 C188 116 188 112 190 108 Z" fill="none"/>
+  <!-- oiseaux -->
+  <path d="M30 40 C38 30 46 30 52 40 C58 30 66 30 74 40 M86 72 C92 64 98 64 102 72 C106 64 112 64 118 72" fill="none" stroke-width="5"/>
+  <!-- herbes -->
+  <path d="M6 296 L12 266 L18 296 M20 296 L28 270 L32 296 M270 296 L276 262 L282 296 M284 296 L292 270 L296 296" fill="#b8822a" stroke-width="3"/>
+</g>
+<sprite src="hq-elephant" x="146" y="128" width="150" height="134" line="1"/>
+<sprite src="hq-lionceau" x="14" y="128" width="140" height="158" line="1"/>
+</svg>

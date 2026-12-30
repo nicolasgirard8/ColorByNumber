@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-nid" data-name="Le nid des bébés dinos" data-cat="dinos" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#bfe8ff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="50" fill="#9fd8ff" stroke="none"/>
+  <path d="M0 150 L40 96 L70 124 L110 70 L160 130 L200 90 L250 132 L300 100 L300 170 L0 170 Z" fill="#b9a6e0"/>
+  <path d="M110 70 L160 130 L130 130 Z M200 90 L250 132 L222 132 Z" fill="#9a86c8" stroke="none"/>
+  <path d="M0 160 C60 140 120 150 160 162 C210 146 260 142 300 156 L300 300 L0 300 Z" fill="#8ad05a"/>
+  <path d="M0 214 C70 196 130 204 170 218 C220 204 270 204 300 212 L300 300 L0 300 Z" fill="#6cb84a"/>
+  <!-- nid -->
+  <path d="M48 230 C44 280 100 296 150 296 C200 296 256 280 252 230 C220 250 80 250 48 230 Z" fill="#b5783c"/>
+  <path d="M48 230 C80 210 220 210 252 230 C220 250 80 250 48 230 Z" fill="#7a4a2a"/>
+  <path d="M60 254 C100 268 200 268 240 254 M70 274 C110 286 190 286 230 274" fill="none" stroke-width="3"/>
+  <path d="M84 246 L96 262 M130 252 L136 270 M176 252 L170 270 M216 246 L204 262" fill="none" stroke-width="3"/>
+</g>
+<sprite src="parts/fougere" x="-14" y="182" width="90" height="72" line="1"/>
+<sprite src="parts/fougere" x="226" y="186" width="90" height="72" line="1"/>
+<sprite src="parts/nuage" x="20" y="16" width="70" height="40" line="1"/>
+<sprite src="parts/nuage" x="120" y="22" width="60" height="34" line="1"/>
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="74" cy="226" rx="20" ry="26" fill="#d8f0c8"/>
+  <circle cx="68" cy="216" r="5" fill="#8ad05a" stroke="none"/><circle cx="80" cy="232" r="6" fill="#8ad05a" stroke="none"/>
+  <ellipse cx="228" cy="226" rx="20" ry="26" fill="#ffe0c8"/>
+  <circle cx="222" cy="218" r="5" fill="#ff9a6a" stroke="none"/><circle cx="234" cy="234" r="6" fill="#ff9a6a" stroke="none"/>
+</g>
+<sprite src="hq-oeuf" x="86" y="88" width="128" height="160" line="1"/>
+<sprite src="hq-ptero" x="186" y="54" width="110" height="82" line="1"/>
+<path d="M48 238 C80 256 220 256 252 238 C254 250 250 262 246 268 C200 282 100 282 54 268 C50 262 46 250 48 238 Z" fill="#b5783c" stroke="#1b1b22" stroke-width="4" stroke-linejoin="round"/>
+<path d="M66 258 L80 272 M110 264 L116 280 M150 266 L150 282 M190 264 L184 280 M234 258 L220 272" fill="none" stroke="#1b1b22" stroke-width="3" stroke-linecap="round"/>
+</svg>

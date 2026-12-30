@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-viking-mer" data-name="Le bateau viking" data-cat="aventure" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#b8dcff" stroke="none"/>
+  <rect x="0" y="0" width="300" height="50" fill="#98c8f8" stroke="none"/>
+  <!-- fjord -->
+  <path d="M-4 150 L30 70 L70 120 L100 150 Z" fill="#7a8ab8"/>
+  <path d="M200 150 L240 60 L280 100 L304 80 L304 150 Z" fill="#7a8ab8"/>
+  <path d="M30 70 L18 98 L28 94 L36 102 L44 88 Z M240 60 L226 90 L238 86 L246 94 L256 80 Z" fill="#ffffff"/>
+  <!-- mer -->
+  <rect x="-4" y="150" width="308" height="154" fill="#2a7ac8"/>
+  <path d="M-4 200 C20 190 40 210 70 200 C100 190 120 210 150 200 C180 190 200 210 230 200 C260 190 280 210 304 200 L304 304 L-4 304 Z" fill="#3a8ad8"/>
+  <path d="M-4 250 C20 240 40 260 70 250 C100 240 120 260 150 250 C180 240 200 260 230 250 C260 240 280 260 304 250 L304 304 L-4 304 Z" fill="#4a9ae0"/>
+  <!-- navire -->
+  <path d="M20 200 C40 240 260 240 280 200 Z" fill="#a8683a"/>
+  <path d="M30 212 L270 212 M44 226 L256 226" fill="none" stroke-width="3"/>
+  <path d="M20 200 C10 186 6 168 16 156 C24 150 32 158 28 168 C26 176 30 186 36 200 Z" fill="#a8683a"/>
+  <path d="M280 200 C292 190 300 178 294 166 C288 160 280 166 284 174 Z" fill="#a8683a"/>
+  <circle cx="18" cy="162" r="3" fill="#1b1b22" stroke="none"/>
+  <g fill="#ffd060"><circle cx="60" cy="206" r="10"/><circle cx="96" cy="208" r="10"/><circle cx="204" cy="208" r="10"/><circle cx="240" cy="206" r="10"/></g>
+  <g fill="#e8343a"><circle cx="78" cy="208" r="10"/><circle cx="222" cy="208" r="10"/></g>
+  <!-- mât et voile -->
+  <path d="M150 204 L150 26" fill="none" stroke="#7a4a2a" stroke-width="8"/>
+  <path d="M150 204 L150 26" fill="none" stroke-width="2"/>
+  <path d="M92 40 L208 40 C214 80 214 120 208 150 L92 150 C86 120 86 80 92 40 Z" fill="#ffffff"/>
+  <path d="M112 42 L112 150 M188 42 L188 150" fill="none" stroke="#e8343a" stroke-width="18"/>
+  <path d="M92 40 L208 40 C214 80 214 120 208 150 L92 150 C86 120 86 80 92 40 Z" fill="none"/>
+  <!-- mouettes -->
+  <path d="M30 40 C36 32 42 32 46 40 C50 32 56 32 62 40 M240 30 C246 22 252 22 256 30 C260 22 266 22 272 30" fill="none" stroke-width="5"/>
+</g>
+<sprite src="hq-viking" x="98" y="56" width="104" height="116" line="1"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-desert" data-name="Le Far West" data-cat="aventure" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#ffd090" stroke="none"/>
+  <rect x="0" y="0" width="300" height="50" fill="#ffb07a" stroke="none"/>
+  <rect x="0" y="50" width="300" height="50" fill="#ffc084" stroke="none"/>
+  <circle cx="230" cy="70" r="30" fill="#fff3a0"/>
+  <!-- mesas -->
+  <path d="M-4 170 L-4 110 L20 110 L30 96 L80 96 L90 110 L110 170 Z" fill="#d0704a"/>
+  <path d="M200 170 L214 120 L240 120 L248 108 L290 108 L304 124 L304 170 Z" fill="#d0704a"/>
+  <path d="M-4 130 L104 130 M210 140 L304 140" fill="none" stroke-width="3"/>
+  <path d="M60 96 L80 96 L90 110 L110 170 L80 170 C78 140 70 116 60 96 Z" fill="#b05a3a" stroke="none"/>
+  <path d="M-4 170 L-4 110 L20 110 L30 96 L80 96 L90 110 L110 170" fill="none"/>
+  <!-- sol -->
+  <path d="M-4 166 C60 156 120 160 170 168 C220 158 260 156 304 162 L304 304 L-4 304 Z" fill="#f0c070"/>
+  <path d="M-4 240 C80 228 160 234 304 230 L304 304 L-4 304 Z" fill="#e0a858" stroke="none"/>
+  <!-- cactus -->
+  <path d="M236 280 L236 168 C236 154 256 154 256 168 L256 280 Z" fill="#4aae5a"/>
+  <path d="M236 220 L222 220 C212 220 210 212 210 204 L210 184 C210 174 224 174 224 184 L224 206 L236 206 Z" fill="#4aae5a"/>
+  <path d="M256 200 L270 200 C278 200 280 192 280 186 L280 172 C280 162 266 162 266 172 L266 188 L256 188 Z" fill="#4aae5a"/>
+  <path d="M246 172 L246 276" fill="none" stroke="#3a8a4a" stroke-width="4"/>
+  <circle cx="246" cy="152" r="7" fill="#ff6f8e"/>
+  <path d="M28 290 L28 240 C28 232 40 232 40 240 L40 290 Z" fill="#4aae5a"/>
+  <path d="M28 262 L18 262 C12 262 12 256 12 250 L12 244 C12 238 22 238 22 244 L22 252 L28 252 Z" fill="#4aae5a"/>
+  <!-- roches et virevoltant -->
+  <path d="M150 290 C146 274 166 268 178 276 C190 272 198 284 192 294 Z" fill="#c08a6a"/>
+  <circle cx="90" cy="276" r="14" fill="#d8b070"/>
+  <path d="M80 268 C88 276 96 270 100 280 M84 284 C90 276 96 284 98 270" fill="none" stroke-width="3"/>
+  <path d="M60 60 C64 52 70 52 74 60 C78 52 84 52 88 60" fill="none" stroke-width="5"/>
+</g>
+<sprite src="hq-cowboy" x="76" y="104" width="150" height="168" line="1"/>
+</svg>

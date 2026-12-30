@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" data-id="sc-tresor" data-name="Le trésor de la pieuvre" data-cat="ocean" data-size="150" data-full="1" data-noshade="1" data-max="30" data-weights="#ffffff:4">
+<g stroke="#1b1b22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="0" y="0" width="300" height="300" fill="#2a7ac8" stroke="none"/>
+  <rect x="0" y="0" width="300" height="80" fill="#3a90d8" stroke="none"/>
+  <rect x="0" y="80" width="300" height="80" fill="#3284d0" stroke="none"/>
+  <path d="M0 0 L40 140 L70 0 Z M220 0 L250 120 L280 0 Z" fill="#5aa8e8" stroke="none"/>
+  <!-- épave -->
+  <path d="M190 200 L210 140 L290 130 L304 200 Z" fill="#7a5a4a"/>
+  <path d="M206 150 L292 140 M200 170 L298 162" fill="none" stroke-width="3"/>
+  <circle cx="250" cy="180" r="9" fill="#1e5a8a"/>
+  <path d="M240 140 L236 80" fill="none" stroke="#5a3a2a" stroke-width="7"/>
+  <path d="M238 86 L270 100 L240 116 Z" fill="#b8b0a0"/>
+  <!-- sable -->
+  <path d="M-4 220 C60 206 120 212 170 222 C220 212 260 210 304 216 L304 304 L-4 304 Z" fill="#e8c888"/>
+  <path d="M-4 268 C80 258 160 262 304 260 L304 304 L-4 304 Z" fill="#d4ae6a" stroke="none"/>
+  <!-- algues -->
+  <path d="M14 230 C4 200 24 180 14 150 C30 170 26 200 30 230 Z" fill="#3ab86a"/>
+  <path d="M32 230 C30 210 44 196 40 176 C54 196 46 214 48 230 Z" fill="#5ad08a"/>
+  <path d="M276 230 C266 206 282 190 274 166 C290 184 288 208 292 230 Z" fill="#3ab86a"/>
+  <!-- coffre -->
+  <rect x="190" y="236" width="70" height="44" fill="#a8683a"/>
+  <path d="M190 236 C190 210 260 210 260 236 Z" fill="#c07a48"/>
+  <path d="M190 250 L260 250 M206 222 L206 280 M244 222 L244 280" fill="none" stroke="#ffc83a" stroke-width="5"/>
+  <rect x="218" y="242" width="14" height="16" fill="#ffc83a"/>
+  <circle cx="200" cy="216" r="7" fill="#ffe14d"/><circle cx="216" cy="210" r="7" fill="#ffe14d"/><circle cx="252" cy="214" r="7" fill="#ffe14d"/>
+  <path d="M232 204 L240 192 L248 204 L240 216 Z" fill="#5ae0f0" stroke-width="3"/>
+  <!-- coquillages -->
+  <path d="M120 292 C112 274 136 266 144 284 L134 296 Z" fill="#ffc0d0"/>
+  <path d="M70 280 L74 290 L84 290 L76 296 M70 280 L66 290 L56 290" fill="#ff8a3d" stroke-width="3"/>
+  <g fill="#c8ecff"><circle cx="100" cy="40" r="6"/><circle cx="110" cy="20" r="4"/><circle cx="180" cy="60" r="5"/><circle cx="60" cy="120" r="4"/></g>
+</g>
+<sprite src="parts/poisson" x="150" y="20" width="60" height="38" line="1" recolor="#ffb347:#ff8ac8,#ff8a3d:#e060a8"/>
+<sprite src="parts/poisson" x="20" y="60" width="56" height="35" flip="1" line="1" recolor="#ffb347:#ffe14d,#ff8a3d:#f0b020"/>
+<sprite src="hq-pieuvre" x="40" y="96" width="176" height="166" line="1"/>
+</svg>
