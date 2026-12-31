@@ -773,6 +773,7 @@ const Game = (() => {
   // Double tap sur un rond : amène l'écran au groupe suivant de cases restantes de cette couleur
   // (cases qui se touchent par un côté ou un coin), zoomé pour pouvoir colorier. Les groupes sont
   // parcourus dans l'ordre de lecture (haut → bas, gauche → droite), puis on revient au premier.
+  const JUMP_SCALE = 16;  // taille d'une case à l'arrivée (px)
   let groupJump = null;
   let lastSwatchTap = null;  // { id, c, anchor } : dernier groupe visité
   function jumpToGroup(c) {
@@ -813,9 +814,10 @@ const Game = (() => {
     const g = next || first;
     if (!g) return;
     groupJump = { id: img.id, c, anchor: g.anchor };
-    // Zoom : tout le groupe à l'écran si possible, mais assez grand pour colorier.
+    // Zoom « moyen » : cases de 16 px, assez pour lire le numéro et colorier d'un tap
+    // (minimum 15 px), tout en voyant le dessin autour. Jamais moins que le dessin en entier.
     const bw = g.x1 - g.x0 + 3, bh = g.y1 - g.y0 + 3;
-    const scale = Math.max(Math.min(MAX_SCALE, W / bw, H / bh, 46), PAINT_MIN_TOUCH * 2, fitScale);
+    const scale = Math.max(JUMP_SCALE, fitScale);
     // Vise la case du groupe la plus proche du centre de sa boîte (le groupe peut être en anneau).
     const mx = (g.x0 + g.x1) / 2, my = (g.y0 + g.y1) / 2;
     let best = g.cells[0], bd = Infinity;
