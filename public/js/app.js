@@ -770,6 +770,67 @@ const Game = (() => {
     requestDraw();
   }
 
+  // Double tap sur un rond : amène l'écran au groupe suivant de cases restantes de cette couleur
+  // (cases qui se touchent par un côté ou un coin), zoomé pour pouvoir colorier. Les groupes sont
+  // parcourus dans l'ordre de lecture (haut → bas, gauche → droite), puis on revient au premier.
+  let groupJump = null;
+  let lastSwatchTap = null;  // { id, c, anchor } : dernier groupe visité
+  function jumpToGroup(c) {
+    if (finished || remaining[c] <= 0) return;
+    const w = img.w, h = img.h, n = img.cells.length;
+    const seen = new Uint8Array(n);
+    const prev = groupJump && groupJump.id === img.id && groupJump.c === c ? groupJump.anchor : -1;
+    let first = null, next = null;
+    const stack = [];
+    for (let i0 = 0; i0 < n && !next; i0++) {
+      if (seen[i0] || img.cells[i0] !== c || fill[i0] === c) continue;
+      // Nouveau groupe : i0 est sa première case dans l'ordre de lecture.
+      const g = { anchor: i0, cells: [], x0: w, y0: h, x1: 0, y1: 0 };
+      seen[i0] = 1;
+      stack.push(i0);
+      while (stack.length) {
+        const i = stack.pop();
+        g.cells.push(i);
+        const x = i % w, y = (i - x) / w;
+        if (x < g.x0) g.x0 = x;
+        if (x > g.x1) g.x1 = x;
+        if (y < g.y0) g.y0 = y;
+        if (y > g.y1) g.y1 = y;
+        for (let dy = -1; dy <= 1; dy++) {
+          const ny = y + dy;
+          if (ny < 0 || ny >= h) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = x + dx;
+            if (nx < 0 || nx >= w) continue;
+            const j = ny * w + nx;
+            if (!seen[j] && img.cells[j] === c && fill[j] !== c) { seen[j] = 1; stack.push(j); }
+          }
+        }
+      }
+      if (!first) first = g;
+      if (i0 > prev) next = g;
+    }
+    const g = next || first;
+    if (!g) return;
+    groupJump = { id: img.id, c, anchor: g.anchor };
+    // Zoom : tout le groupe à l'écran si possible, mais assez grand pour colorier.
+    const bw = g.x1 - g.x0 + 3, bh = g.y1 - g.y0 + 3;
+    const scale = Math.max(Math.min(MAX_SCALE, W / bw, H / bh, 46), PAINT_MIN_TOUCH * 2, fitScale);
+    // Vise la case du groupe la plus proche du centre de sa boîte (le groupe peut être en anneau).
+    const mx = (g.x0 + g.x1) / 2, my = (g.y0 + g.y1) / 2;
+    let best = g.cells[0], bd = Infinity;
+    for (const i of g.cells) {
+      const d = (i % w - mx) ** 2 + (Math.floor(i / w) - my) ** 2;
+      if (d < bd) { bd = d; best = i; }
+    }
+    const tx = g.cells.length > 1 && (bw - 3) * scale < W && (bh - 3) * scale < H ? mx : best % w;
+    const ty = g.cells.length > 1 && (bw - 3) * scale < W && (bh - 3) * scale < H ? my : Math.floor(best / w);
+    Sound.tap();
+    centerOn(tx, ty, scale);
+    flash = { idx: best, t0: performance.now() + 300 };
+    requestDraw();
+  }
+
   // ----- Palette et outils -----
   function buildPalette() {
     const pal = $('palette');
@@ -788,7 +849,18 @@ const Game = (() => {
       const left = document.createElement('span');
       left.className = 'left';
       sw.appendChild(left);
-      sw.onclick = () => { Sound.tap(); select(c); };
+      // Un tap choisit la couleur ; un double tap amène en plus au groupe suivant de ses cases.
+      sw.onclick = () => {
+        const now = performance.now();
+        if (lastSwatchTap && lastSwatchTap.c === c && now - lastSwatchTap.t < 380) {
+          lastSwatchTap = null;
+          jumpToGroup(c);
+          return;
+        }
+        lastSwatchTap = { c, t: now };
+        Sound.tap();
+        select(c);
+      };
       // Une couleur déjà finie n'a plus de rond (reprise d'un dessin commencé).
       if (remaining[c] === 0) sw.classList.add('gone');
       pal.appendChild(sw);
