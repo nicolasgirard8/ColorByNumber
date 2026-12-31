@@ -498,6 +498,17 @@ button {
 .swatch.done { background: var(--ok); }
 .swatch.done .dot { font-size: 24px; }
 .swatch.pulse { animation: pulse .5s; }
+/* Couleur finie : le rond rétrécit puis disparaît, les autres se rapprochent. */
+.swatch.leaving {
+  animation: none;
+  transition: width .35s ease, padding .35s ease, margin .35s ease, transform .35s ease, opacity .3s ease;
+  width: 0;
+  padding: 0;
+  margin-right: -10px;
+  transform: scale(0);
+  opacity: 0;
+}
+.swatch.gone { display: none; }
 /* Cases restantes : petite pastille blanche au bas du rond. */
 .swatch .left {
   position: absolute;

@@ -568,7 +568,16 @@ const Game = (() => {
       return;
     }
     // Petite fête : confettis autour du rond et bravo.
-    if (sw) swatchParty(sw, img.palette[c]);
+    if (sw) {
+      swatchParty(sw, img.palette[c]);
+      // Le ✓ reste un instant, puis le rond disparaît et les autres se rapprochent.
+      const id = img.id;
+      setTimeout(() => {
+        if (!img || img.id !== id || !sw.isConnected) return;
+        sw.classList.add('leaving');
+        setTimeout(() => { if (sw.isConnected) sw.classList.add('gone'); }, 380);
+      }, 900);
+    }
     toast('Bravo, couleur ' + (c + 1) + ' terminée ! 🎉', 2200);
     // Passe automatiquement à la couleur suivante non terminée (numéro suivant).
     if (c === selected) {
@@ -780,6 +789,8 @@ const Game = (() => {
       left.className = 'left';
       sw.appendChild(left);
       sw.onclick = () => { Sound.tap(); select(c); };
+      // Une couleur déjà finie n'a plus de rond (reprise d'un dessin commencé).
+      if (remaining[c] === 0) sw.classList.add('gone');
       pal.appendChild(sw);
     });
     refreshPalette();
@@ -1302,7 +1313,7 @@ const Game = (() => {
     else if (e.key === '-') zoomAt(1 / 1.4, W / 2, H / 2, true);
     else if (e.key === '0') fit(true);
     else if (e.key === 'Escape') close();
-    else if (/^[1-9]$/.test(e.key) && +e.key <= img.palette.length) select(+e.key - 1);
+    else if (/^[1-9]$/.test(e.key) && +e.key <= img.palette.length && remaining[+e.key - 1] > 0) select(+e.key - 1);
   });
 
   // ----- Boutons -----
