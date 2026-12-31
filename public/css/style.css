@@ -464,6 +464,7 @@ button {
 
 .palette {
   display: flex;
+  touch-action: pan-x;  /* pas de zoom de page ni de délai sur le double tap d'un rond */
   gap: 10px;
   overflow-x: auto;
   padding: 12px 14px calc(12px + var(--safe-bottom));
